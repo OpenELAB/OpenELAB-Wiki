@@ -1,4 +1,97 @@
-# Orbbec Gemini 345Lg User Manual
+---
+description: >-
+  Validate Gemini 345Lg over USB, distinguish wide and standard depth modes,
+  verify power and prepare its supported Jetson GMSL2 driver combination.
+---
+
+# Orbbec Gemini 345Lg: wide-FOV USB and GMSL2 setup
+
+{% hint style="info" %}
+[**View Orbbec Gemini 345Lg IP67 GMSL2 Stereo Depth Camera for Outdoor Robotics on OpenELAB**](https://openelab.io/products/orbbec-gemini-345lg-rugged-stereo-vision-camera)
+
+**SKU:** `ORBBEC-Gemini-345Lg`
+
+**Model / option:** Gemini 345Lg, wide-field stereo camera. Verify the label and installed firmware before commissioning.
+{% endhint %}
+
+## Product overview
+
+Gemini 345Lg is an 88 mm-baseline stereo camera with selectable wide and standard depth coverage, USB evaluation and GMSL2 integration. It differs optically and mechanically from Gemini 335Lg/338Lg. Use the exact model’s calibration, cable specification and firmware. [Datasheet V2.0](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2026/01/05091746/Gemini-345Lg-Datasheet-V2.0.pdf).
+
+## Applications
+
+Outdoor robot perception, wide-area obstacle sensing and embedded RGB-D development. Verify the chosen depth mode, mounting pose and environmental sealing in the finished assembly.
+
+## Specifications
+
+| Parameter    | Gemini 345Lg                                               |
+| ------------ | ---------------------------------------------------------- |
+| Baseline     | 88 mm                                                      |
+| Depth modes  | Wide: 104° H × 87° V; Standard: 91° H × 78° V, ±3° at 2 m  |
+| Depth output | Up to 1280 × 960 at 30 fps                                 |
+| Near limit   | Wide 0.19 m; Standard 0.22 m, according to documented mode |
+| Ideal range  | 0.3–6 m                                                    |
+| RGB          | Rolling shutter; up to 1920 × 1080 at 30 fps               |
+| Supply       | USB 5 V / ≥1.5 A; GMSL 12 V / ≥0.6 A                       |
+| Environment  | −20–65 °C; IP67 only with the specified seals/cables       |
+
+[Datasheet V2.0 specifications and mode conditions](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2026/01/05091746/Gemini-345Lg-Datasheet-V2.0.pdf). Wide-mode accuracy fields in this revision are not fully specified; do not transfer standard-mode precision figures to wide mode.
+
+## Hardware and connections
+
+Start on the bench with a USB 3 data cable and **5 V / ≥1.5 A** supply capability. GMSL requires **12 V / ≥0.6 A** through the supported receiver/cable design. V2.0 lists **9–15 V** for GMSL and **4.75–5.25 V** for USB; these are distinct interfaces. [Electrical section](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2026/01/05091746/Gemini-345Lg-Datasheet-V2.0.pdf).
+
+V2.0 describes a FAKRA C-coded GMSL connector. Some later comparison material uses different coding terminology; match the actual delivered connector and manufacturer cable drawing before procurement. Do not force a connector based on a family name. Preserve the unused USB seal during GMSL deployment; an open evaluation port does not maintain the advertised enclosure protection.
+
+Rear mounting uses four M3 positions. Verify screw engagement and torque from the drawing before installation, and route cables so their weight does not load the connector.
+
+## Software and development resources
+
+Use SDK v2. The reviewed matrix lists firmware **1.7.04 minimum, 1.9.03 recommended** for Gemini 345Lg. The official GMSL driver matrix lists a **V1.2.10 minimum** and **V1.2.21 recommended** driver for supported board/JetPack combinations. Pin the actual matching software set for the project. [SDK matrix](https://github.com/orbbec/OrbbecSDK_v2) · [GMSL driver matrix](https://github.com/orbbec/MIPI_Camera_Platform_Driver).
+
+The retained driver quick-start below describes separate build-host and target-Jetson steps. Do not run a kernel installation script until the carrier, deserializer and JetPack release match its documented target.
+
+## Getting started
+
+1. Secure the stationary camera on the bench. Connect USB only, using the supply capability above; leave external trigger wiring disconnected.
+2. Install a model-compatible SDK v2/Viewer package and record the detected serial number and firmware.
+3. In Viewer, select free-running capture and a supported **standard** depth mode. Start depth alone at an enumerated 1280 × 960, 30 fps profile; use a matte target about 1 m away.
+4. Confirm the live result, then stop streams before switching to wide mode. Record the changed field of view and calibration/profile metadata; do not mix intrinsics from the previous mode.
+5. Add color/IMU only after stable depth. For GMSL, power down, assemble the approved Jetson/deserializer/cable combination, install its matching driver and repeat capture using enumerated V4L2 streams.
+
+**Expected result:** a stable depth image in the selected mode, with wide and standard modes clearly distinguished in saved metadata. USB success does not establish the GMSL path or a standard-mode accuracy claim for wide mode. [Camera initialization](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2026/01/05091746/Gemini-345Lg-Datasheet-V2.0.pdf) · [GMSL verification](https://github.com/orbbec/MIPI_Camera_Platform_Driver/blob/main/doc/Orbbec_G300_Series_GMSL_Camera_Driver_Quick_Start_Guide.md).
+
+## Troubleshooting and FAQs
+
+| Symptom / question                         | Checks and recovery                                                                                                                                                               |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Viewer sees no USB device                  | Check the data cable, delivered 5 V supply, direct host port, Linux permissions and SDK/model firmware pairing. Reconnect only after stopping streams.                            |
+| USB works but GMSL does not                | Compare JetPack/kernel, carrier, deserializer, device-tree overlay and driver package. Inspect the enumerated V4L2 devices before changing the SDK.                               |
+| One stream stops when another starts       | Reduce to depth only. The driver documents shared-link stream restrictions and a four-stream aggregate limit for affected camera pairs; check the exact board and driver release. |
+| Depth holes on shiny or dark targets       | Try a matte target within the ideal range, inspect exposure and ambient light, and compare IR views. Filtering cannot recover absent physical measurements reliably.              |
+| Can RGB be requested as MJPEG over GMSL?   | The official driver documents V4L2/YUYV for GMSL, not MJPEG. Enumerate available formats rather than copying USB settings.                                                        |
+| Are two simultaneous streams synchronized? | Host arrival time is not exposure synchronization. Validate trigger configuration, hardware timestamps and calibration separately.                                                |
+
+**Wide-view geometry looks wrong:** re-read intrinsics after changing mode and verify whether depth-to-color alignment changes the output geometry; do not reuse a previous-mode calibration.
+
+## Downloads and technical documents
+
+* [Gemini 345Lg datasheet V2.0 and mechanical drawings](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2026/01/05091746/Gemini-345Lg-Datasheet-V2.0.pdf)
+* [GMSL platform driver and hardware design guide](https://github.com/orbbec/MIPI_Camera_Platform_Driver)
+* [G300 installation and verification workflow](https://github.com/orbbec/MIPI_Camera_Platform_Driver/blob/main/doc/Orbbec_G300_Series_GMSL_Camera_Driver_Quick_Start_Guide.md)
+* [SDK v2 releases](https://github.com/orbbec/OrbbecSDK_v2/releases)
+
+Original illustrations and engineering reference chapters remain below.
+
+## References and validation
+
+Sources and catalog identity reviewed on 9 December 2026. The first-run procedure is source-reviewed; software compilation and physical camera tests were not performed. Record the serial number, firmware, SDK/Viewer version, transport, stream profile and test scene when reproducing it. Return to the [Orbbec product guides](./).
+
+<details>
+
+<summary>Retained technical reference and original illustrations</summary>
+
+The reference below preserves the earlier material and its links. Use the model-specific commissioning guide above and the cited revision for current compatibility and limits.
 
 ### Orbbec Gemini 345Lg Rugged Stereo Vision Camera for Outdoor Robotics
 
@@ -22,7 +115,7 @@
 
 Terms Descriptions ASIC Application-specific Integrated Circuit Baseline The distance between the optical centers of the two cameras used for depth calculation D2C Depth to Color maps each pixel on a depth map to the corresponding color image according to the intrinsic and extrinsic parameters of the depth camera and color camera Depth Depth video streams are similar to color video streams except each pixel has a value representing the distance away from the sensor instead of color information Depth Camera Includes depth imaging module and external interface, of which the former is generally composed of an infrared projector, infrared camera, and depth computing processor FOV Field of View describes the angular extent of a given scene that is captured by a camera, which can be measured in the horizontal, vertical, and diagonal I2C Refers to a simple bi-directional two-wire synchronous serial bus developed by Philips IMU Inertial measurement unit. IR Light in the infrared spectrum, which ranges from 700 nm and above IR Camera A camera capable of seeing light in the IR spectrum ISP Image signal processor, which is used for image post-processing LDM Laser Diode Module MIPI Mobile Industry Processor Interface (MIPI) Alliance. MIPI is an open standard and specification formulated by the MIPI Alliance for mobile application processors PCBA PCBA (Printed Circuit Board Assembly) refers to a fully assembled printed circuit board (PCB) that includes all the electronic components mounted and soldered onto it. Point Cloud A discrete set of data points in space RGBM/RGB Module Color Camera
 
-ROI Region of Interest(ROI) in image processing refers to a specific area selected from the entire image SBC A Single Board Computer (SBC) is a microcomputer where all the logic circuits, timing circuits, internal memory, and external interfaces are integrated onto a single printed circuit board. A typical example is the Raspberry Pi SoC System on Chip, an integrated circuit (IC) that integrates all components of a computing system UVC USB Video Class (UVC) is a protocol standard defined for USB video capture devices and has become one of the USB.org standards VCSEL Vertical-Cavity Surface-Emitting Laser (VCSEL) is a type of semiconductor laser where the laser light is emitted perpendicular to the surface of the device DoF Degree of Freedom, In an Inertial Measurement Unit(IMU), 6DoF means the device can measure all six degrees of freedom. TBD To Be Determined. Information will be provided in a later revision.
+ROI Region of Interest(ROI) in image processing refers to a specific area selected from the entire image SBC A Single Board Computer (SBC) is a microcomputer where all the logic circuits, timing circuits, internal memory, and external interfaces are integrated onto a single printed circuit board. A typical example is the Raspberry Pi SoC System on Chip, an integrated circuit (IC) that integrates all components of a computing system UVC USB Video Class (UVC) is a protocol standard defined for USB video capture devices and has become one of the USB.org standards VCSEL Vertical-Cavity Surface-Emitting Laser (VCSEL) is a type of semiconductor laser where the laser light is emitted perpendicular to the surface of the device DoF Degree of Freedom, In an Inertial Measurement Unit(IMU), 6DoF means the device can measure all six degrees of freedom. Not specified in the original reference To Be Determined. Information will be provided in a later revision.
 
 ### 1 Product Brief
 
@@ -438,6 +531,7 @@ Driver modules:
 
 Reading roadmap:
 
+{% code collapsedlinecount="10" %}
 ```mermaid
 flowchart TD
     A[Confirm hardware and JetPack version] --> B[Prepare toolchain and L4T sources]
@@ -449,9 +543,11 @@ flowchart TD
     G --> H[Check dmesg / lsmod / video nodes]
     H --> I[Capture a stream or preview with OrbbecViewer]
 ```
+{% endcode %}
 
 Typical hardware link:
 
+{% code collapsedlinecount="10" %}
 ```mermaid
 flowchart LR
     subgraph Camera["G300 series camera"]
@@ -465,6 +561,7 @@ flowchart LR
     J1 --> K[Jetson VI / V4L2]
     K --> L["/dev/videoX"]
 ```
+{% endcode %}
 
 #### 0. Understand the Two Machines
 
@@ -500,10 +597,12 @@ You can build directly on Jetson if its performance is sufficient, but cross-com
 
 Run on the target Jetson:
 
+{% code collapsedlinecount="10" %}
 ```bash
 cat /etc/nv_tegra_release
 uname -r
 ```
+{% endcode %}
 
 Common mappings:
 
@@ -534,11 +633,13 @@ The overall flow is the same: prepare sources and toolchain, build, package, cop
 
 For JetPack 6.0, replace these values in the guide:
 
+{% code collapsedlinecount="10" %}
 ```bash
 6.2 -> 6.0
 5.15.148-tegra -> 5.15.136-tegra
 r36_release_v4.3 -> r36_release_v3.0
 ```
+{% endcode %}
 
 For JetPack 7.2, the flow diverges more (different toolchain, sources, and install scripts). Follow the dedicated "JetPack 7.2" notes in sections 4, 5, 6, 7, and 9.
 
@@ -548,48 +649,61 @@ Before using `copy_to_jetson_ssh.sh`, make sure the paths inside the script matc
 
 Run on the build host:
 
+{% code collapsedlinecount="10" %}
 ```bash
 sudo apt update
 sudo apt install -y build-essential bc flex bison libssl-dev libelf-dev git wget rsync
 ```
+{% endcode %}
 
 If you need to transfer files with `scp`, also install:
 
+{% code collapsedlinecount="10" %}
 ```bash
 sudo apt install -y openssh-client
 ```
+{% endcode %}
 
 #### 4. Prepare the Cross-Compile Toolchain
 
 Run from the repository root on the build host. This guide assumes the repository path is:
 
+{% code collapsedlinecount="10" %}
 ```bash
 cd /home/yanxiao/agx_orin
 ```
+{% endcode %}
 
 Create the toolchain directory:
 
+{% code collapsedlinecount="10" %}
 ```bash
 mkdir -p l4t-gcc/6.2
 cd l4t-gcc/6.2
 ```
+{% endcode %}
 
 Download and extract the NVIDIA Bootlin aarch64 toolchain:
 
+{% code collapsedlinecount="10" %}
 ```bash
 wget https://developer.nvidia.com/downloads/embedded/l4t/r36_release_v3.0/toolchain/aarch64--glibc--stable-2022.08-1.tar.bz2 -O aarch64--glibc--stable-final.tar.bz2
 tar xf aarch64--glibc--stable-final.tar.bz2 --strip-components 1
 cd ../..
 ```
+{% endcode %}
 
 Check the toolchain:
 
+{% code collapsedlinecount="10" %}
 ```bash
 ls l4t-gcc/6.2/bin/aarch64-buildroot-linux-gnu-gcc
 ```
+{% endcode %}
 
 For JetPack 6.0, use `l4t-gcc/6.0` instead:
 
+{% code collapsedlinecount="10" %}
 ```bash
 mkdir -p l4t-gcc/6.0
 cd l4t-gcc/6.0
@@ -598,9 +712,11 @@ tar xf aarch64--glibc--stable-final.tar.bz2 --strip-components 1
 cd ../..
 ls l4t-gcc/6.0/bin/aarch64-buildroot-linux-gnu-gcc
 ```
+{% endcode %}
 
 For JetPack 7.2, the toolchain is a different package (`x-tools.tbz2`) and extracts into `x-tools/aarch64-none-linux-gnu` (no `--strip-components`):
 
+{% code collapsedlinecount="10" %}
 ```bash
 mkdir -p l4t-gcc/7.2
 cd l4t-gcc/7.2
@@ -609,11 +725,13 @@ tar xf x-tools.tbz2
 cd ../..
 ls l4t-gcc/7.2/x-tools/aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-gcc
 ```
+{% endcode %}
 
 #### 5. Prepare NVIDIA L4T Sources
 
 Run from the repository root on the build host:
 
+{% code collapsedlinecount="10" %}
 ```bash
 mkdir -p Linux_for_Tegra
 cd Linux_for_Tegra
@@ -625,18 +743,22 @@ tar xjf kernel_oot_modules_src.tbz2
 tar xjf nvidia_kernel_display_driver_source.tbz2
 cd ../..
 ```
+{% endcode %}
 
 If `Linux_for_Tegra/source/kernel/kernel-jammy-src` and `Linux_for_Tegra/source/nvidia-oot` already exist in your repository, you can skip this step.
 
 Check the source directories:
 
+{% code collapsedlinecount="10" %}
 ```bash
 ls Linux_for_Tegra/source/kernel/kernel-jammy-src
 ls Linux_for_Tegra/source/nvidia-oot
 ```
+{% endcode %}
 
 For JetPack 6.0, use the JP6.0 source package:
 
+{% code collapsedlinecount="10" %}
 ```bash
 mkdir -p Linux_for_Tegra
 cd Linux_for_Tegra
@@ -648,9 +770,11 @@ tar xjf kernel_oot_modules_src.tbz2
 tar xjf nvidia_kernel_display_driver_source.tbz2
 cd ../..
 ```
+{% endcode %}
 
 For JetPack 7.2, use the `r39` source package and extract one additional tarball (`nvidia_unified_gpu_display_driver_source.tbz2`):
 
+{% code collapsedlinecount="10" %}
 ```bash
 mkdir -p Linux_for_Tegra
 cd Linux_for_Tegra
@@ -663,32 +787,40 @@ tar xf nvidia_kernel_display_driver_source.tbz2
 tar xf nvidia_unified_gpu_display_driver_source.tbz2
 cd ../..
 ```
+{% endcode %}
 
 #### 6. Build the Kernel, DTB, and G300 Driver
 
 Run from the repository root on the build host:
 
+{% code collapsedlinecount="10" %}
 ```bash
 cd /home/yanxiao/agx_orin
 ./build_all.sh 6.2 Linux_for_Tegra/source
 ```
+{% endcode %}
 
 Without arguments, the script also defaults to JetPack 6.2:
 
+{% code collapsedlinecount="10" %}
 ```bash
 ./build_all.sh
 ```
+{% endcode %}
 
 The build takes some time. A successful build generates:
 
+{% code collapsedlinecount="10" %}
 ```bash
 images/6.2/rootfs/boot/Image
 images/6.2/rootfs/boot/*.dtbo
 images/6.2/rootfs/lib/modules/5.15.148-tegra/updates/
 ```
+{% endcode %}
 
 Check key outputs:
 
+{% code collapsedlinecount="10" %}
 ```bash
 ls images/6.2/rootfs/boot/Image
 ls images/6.2/rootfs/boot/tegra234-p3737-camera-g300-fg96-overlay.dtbo
@@ -702,9 +834,11 @@ ls images/6.2/rootfs/lib/modules/5.15.148-tegra/updates/drivers/media/i2c/g300.k
 ls images/6.2/rootfs/lib/modules/5.15.148-tegra/updates/drivers/media/i2c/obc_max9296.ko
 ls images/6.2/rootfs/lib/modules/5.15.148-tegra/updates/drivers/media/i2c/obc_max96712.ko
 ```
+{% endcode %}
 
 For JetPack 6.0:
 
+{% code collapsedlinecount="10" %}
 ```bash
 ./build_all.sh 6.0 Linux_for_Tegra/source
 ls images/6.0/rootfs/boot/Image
@@ -719,9 +853,11 @@ ls images/6.0/rootfs/lib/modules/5.15.136-tegra/updates/drivers/media/i2c/g300.k
 ls images/6.0/rootfs/lib/modules/5.15.136-tegra/updates/drivers/media/i2c/obc_max9296.ko
 ls images/6.0/rootfs/lib/modules/5.15.136-tegra/updates/drivers/media/i2c/obc_max96712.ko
 ```
+{% endcode %}
 
 For JetPack 7.2, apply the 7.2 patch, install the extra build dependencies, and build:
 
+{% code collapsedlinecount="10" %}
 ```bash
 ### Apply the JetPack 7.2 G300 patch
 git apply jetson_jp7.2_g300_driver_v1.2.21.patch
@@ -732,9 +868,11 @@ sudo apt install build-essential bc flex bison libssl-dev zstd
 ### build kernel, dtb and G300 driver
 ./build_all.sh 7.2 Linux_for_Tegra/source
 ```
+{% endcode %}
 
 Check key outputs (7.2 uses the `6.8.12-1021-tegra` kernel and a different DTBO output path):
 
+{% code collapsedlinecount="10" %}
 ```bash
 ls images/7.2/rootfs/lib/modules/6.8.12-1021-tegra/updates/drivers/media/i2c/g300.ko
 ls images/7.2/rootfs/lib/modules/6.8.12-1021-tegra/updates/drivers/media/i2c/obc_max9296.ko
@@ -744,6 +882,7 @@ ls Linux_for_Tegra/source/build/nvidia-public/devicetree/generic-dtbs/tegra234-p
 ls Linux_for_Tegra/source/build/nvidia-public/devicetree/generic-dtbs/tegra234-p3737-camera-g300-fg12-overlay.dtbo
 ls Linux_for_Tegra/source/build/nvidia-public/devicetree/generic-dtbs/tegra264-p4071-camera-g300-d317-gm-overlay.dtbo
 ```
+{% endcode %}
 
 #### 7. Package Files for Jetson
 
@@ -751,30 +890,37 @@ Prefer the `copy_to_jetson_ssh.sh` script that matches your JetPack version.
 
 Before using it, check the version paths:
 
+{% code collapsedlinecount="10" %}
 ```bash
 grep -n "images/6\\.|5.15.*-tegra" copy_to_jetson_ssh.sh
 ```
+{% endcode %}
 
 For JetPack 6.2, the script should contain `images/6.2` and `5.15.148-tegra`. For JetPack 6.0, it should contain `images/6.0` and `5.15.136-tegra`.
 
 If the version matches, run:
 
+{% code collapsedlinecount="10" %}
 ```bash
 sh copy_to_jetson_ssh.sh
 ```
+{% endcode %}
 
 The script copies the products from `images/<JetPack version>` into `gmsl-driver-jetson`.
 
 For JetPack 7.2, pass the version explicitly. The 7.2 package is OOT-only: it does not include the kernel `Image` or `capture-ivc.ko`, uses `nvhost-nvcsi.ko` (not `nvhost-nvcsi-t194.ko`), and includes `obcam.ko` for the obcam-thin path.
 
+{% code collapsedlinecount="10" %}
 ```bash
 sh copy_to_jetson_ssh.sh 7.2
 ```
+{% endcode %}
 
 If the script version does not match your build version, use the script from the matching JetPack directory or package manually as follows.
 
 Manual packaging from the repository root:
 
+{% code collapsedlinecount="10" %}
 ```bash
 rm -rf gmsl-driver-jetson
 mkdir -p gmsl-driver-jetson
@@ -799,9 +945,11 @@ cp copy_to_target_orin_nx_nomtd_fg96.sh gmsl-driver-jetson/
 cp reconnect.sh gmsl-driver-jetson/
 ls gmsl-driver-jetson
 ```
+{% endcode %}
 
 The package should contain at least:
 
+{% code collapsedlinecount="10" %}
 ```
 Image
 g300.ko
@@ -815,37 +963,46 @@ nvhost-nvcsi-t194.ko
 copy_to_target_*.sh
 tegra234-*-g300-*.dtbo
 ```
+{% endcode %}
 
 #### 8. Copy Files to the Target Jetson
 
 Check the IP address on the target Jetson:
 
+{% code collapsedlinecount="10" %}
 ```bash
 ip addr
 ```
+{% endcode %}
 
 Assume the Jetson user is `nvidia` and the IP address is `192.168.1.100`.
 
 Run on the build host:
 
+{% code collapsedlinecount="10" %}
 ```bash
 scp -r gmsl-driver-jetson nvidia@192.168.1.100:~/
 ```
+{% endcode %}
 
 After transfer, log in to Jetson:
 
+{% code collapsedlinecount="10" %}
 ```bash
 ssh nvidia@192.168.1.100
 ```
+{% endcode %}
 
 #### 9. Select the Correct Install Script on Jetson
 
 Run on the target Jetson:
 
+{% code collapsedlinecount="10" %}
 ```bash
 cd ~/gmsl-driver-jetson
 ls
 ```
+{% endcode %}
 
 Select one script according to your hardware.
 
@@ -853,55 +1010,71 @@ Select one script according to your hardware.
 
 Regular installation:
 
+{% code collapsedlinecount="10" %}
 ```bash
 sh copy_to_target_agx_orin_fg96.sh
 ```
+{% endcode %}
 
 If your camera uses metadata embedded in the first image row:
 
+{% code collapsedlinecount="10" %}
 ```bash
 sh copy_to_target_agx_orin_nomtd_fg96.sh
 ```
+{% endcode %}
 
 #### 9.2 AGX Orin + Leopard LI-JAG-ADP-GMSL2-8CH (MAX96712)
 
 Regular installation:
 
+{% code collapsedlinecount="10" %}
 ```bash
 sh copy_to_target_agx_orin_leopard.sh
 ```
+{% endcode %}
 
 If your camera uses metadata embedded in the first image row:
 
+{% code collapsedlinecount="10" %}
 ```bash
 sh copy_to_target_agx_orin_nomtd_leopard.sh
 ```
+{% endcode %}
 
 If you explicitly need the `obcam.ko` solution:
 
+{% code collapsedlinecount="10" %}
 ```bash
 sh copy_to_target_agx_orin_leopard_obcam.sh
 ```
+{% endcode %}
 
 #### 9.3 AGX Orin + MIC-FG-8G (MAX96712)
 
+{% code collapsedlinecount="10" %}
 ```bash
 sh copy_to_target_agx_orin_mic_fg_8g.sh
 ```
+{% endcode %}
 
 #### 9.4 Orin NX + FG96\_2CH (MAX9296)
 
 Regular installation:
 
+{% code collapsedlinecount="10" %}
 ```bash
 sh copy_to_target_orin_nx_fg96.sh
 ```
+{% endcode %}
 
 If your camera uses metadata embedded in the first image row:
 
+{% code collapsedlinecount="10" %}
 ```bash
 sh copy_to_target_orin_nx_nomtd_fg96.sh
 ```
+{% endcode %}
 
 #### 9.5 JetPack 7.2 additional install scripts
 
@@ -909,27 +1082,35 @@ JetPack 7.2 adds the following board combinations. The 7.2 install scripts also 
 
 AGX Orin + FG12-16CH (MAX96712, 16-channel multi-deserializer board):
 
+{% code collapsedlinecount="10" %}
 ```bash
 sh copy_to_target_agx_orin_fg12.sh
 ```
+{% endcode %}
 
 AGX Orin + FG96 obcam-thin (userspace-controlled SerDes):
 
+{% code collapsedlinecount="10" %}
 ```bash
 sh copy_to_target_agx_orin_fg96_obcam.sh
 ```
+{% endcode %}
 
 Thor (D317) + D317 GM (MAX96712):
 
+{% code collapsedlinecount="10" %}
 ```bash
 sh copy_to_target_thor_dm317.sh
 ```
+{% endcode %}
 
 Thor (MIC-742 / MIC-743) + MIC-FG-8G (MAX96712):
 
+{% code collapsedlinecount="10" %}
 ```bash
 sh copy_to_target_thor_mic_fg_8g.sh
 ```
+{% endcode %}
 
 The install scripts:
 
@@ -947,9 +1128,11 @@ On JetPack 7.2 the install scripts are OOT-only: they do **not** back up or repl
 
 Reboot after installation:
 
+{% code collapsedlinecount="10" %}
 ```bash
 sudo reboot
 ```
+{% endcode %}
 
 Log in to Jetson again after reboot.
 
@@ -957,24 +1140,30 @@ Log in to Jetson again after reboot.
 
 Run on the target Jetson:
 
+{% code collapsedlinecount="10" %}
 ```bash
 lsmod | grep -E "g300|obc_max9296|obc_max96712|obc_cam_sync"
 ```
+{% endcode %}
 
 Check kernel logs:
 
+{% code collapsedlinecount="10" %}
 ```bash
 dmesg | grep -i g300
 dmesg | grep -i orbbec
 dmesg | grep -i max9296   # If using a MAX9296 deserializer
 dmesg | grep -i max96712  # If using a MAX96712 deserializer
 ```
+{% endcode %}
 
 Normally you should see logs similar to:
 
+{% code collapsedlinecount="10" %}
 ```
 Orbbec gmsl camera driver version
 ```
+{% endcode %}
 
 If there are no G300, Orbbec, MAX9296, or MAX96712 logs, check:
 
@@ -992,23 +1181,29 @@ Check board-specific deserializer logs:
 
 Install tools on the target Jetson:
 
+{% code collapsedlinecount="10" %}
 ```bash
 sudo apt update
 sudo apt install -y v4l-utils
 ```
+{% endcode %}
 
 List video devices:
 
+{% code collapsedlinecount="10" %}
 ```bash
 v4l2-ctl --list-devices
 ls /dev/video*
 ```
+{% endcode %}
 
 List formats supported by one node:
 
+{% code collapsedlinecount="10" %}
 ```bash
 v4l2-ctl -d /dev/video0 --list-formats-ext
 ```
+{% endcode %}
 
 If `/dev/video*` does not exist, the driver or device tree is not working correctly. See section 17.
 
@@ -1018,17 +1213,21 @@ Select an existing video node, for example `/dev/video0`.
 
 Run on the target Jetson:
 
+{% code collapsedlinecount="10" %}
 ```bash
 v4l2-ctl -d /dev/video0 --stream-mmap --stream-count=30 --stream-to=test.raw
 ```
+{% endcode %}
 
 If the command completes and creates `test.raw`, the basic video stream is working.
 
 Check the file size:
 
+{% code collapsedlinecount="10" %}
 ```bash
 ls -lh test.raw
 ```
+{% endcode %}
 
 If the file size is 0, no valid image was captured.
 
@@ -1040,9 +1239,11 @@ Download URL: https://github.com/orbbec/OrbbecSDK\_v2/releases/
 
 In the Jetson GUI, enter the extracted directory and run:
 
+{% code collapsedlinecount="10" %}
 ```bash
 ./OrbbecViewer
 ```
+{% endcode %}
 
 If you log in through SSH without a graphical environment, OrbbecViewer may not open a window. In that case, first use the `v4l2-ctl` stream capture command in section 13 to verify basic output.
 
@@ -1050,9 +1251,11 @@ If you log in through SSH without a graphical environment, OrbbecViewer may not 
 
 If you only want to reinitialize the link without rebooting the whole system, run from `~/gmsl-driver-jetson` on the target Jetson:
 
+{% code collapsedlinecount="10" %}
 ```bash
 sh reconnect.sh
 ```
+{% endcode %}
 
 The script unloads and reloads:
 
@@ -1111,10 +1314,12 @@ Do not write a DTS from scratch. Copy the closest reference overlay first.
 
 Example:
 
+{% code collapsedlinecount="10" %}
 ```bash
 cd Linux_for_Tegra/source/hardware/nvidia/t23x/nv-public/overlay
 cp tegra234-p3737-camera-g300-leopard-overlay.dts tegra234-p3737-camera-g300-custom-overlay.dts
 ```
+{% endcode %}
 
 If you want `build_all.sh` to copy the new `.dtbo` automatically, add the new overlay to the corresponding Makefile/build rule. Otherwise, manually build and copy the `.dtbo`.
 
@@ -1141,10 +1346,12 @@ Before editing the device tree, write down the hardware connection table. Withou
 
 Useful Jetson commands:
 
+{% code collapsedlinecount="10" %}
 ```bash
 i2cdetect -l
 sudo i2cdetect -y <bus>
 ```
+{% endcode %}
 
 If the deserializer address is not detected, check power, reset GPIO, I2C bus number, I2C mux channel, and address before changing VI/CSI.
 
@@ -1154,6 +1361,7 @@ The deserializer node is the first key point when adapting new hardware.
 
 MAX9296 example:
 
+{% code collapsedlinecount="10" %}
 ```dts
 dser0: max9296@48 {
     status = "okay";
@@ -1173,9 +1381,11 @@ dser0: max9296@48 {
     vdd_supply_1v2;
 };
 ```
+{% endcode %}
 
 MAX96712 example:
 
+{% code collapsedlinecount="10" %}
 ```dts
 dser0: max96712@29 {
     status = "okay";
@@ -1197,6 +1407,7 @@ dser0: max96712@29 {
     vdd_supply_1v2;
 };
 ```
+{% endcode %}
 
 Modification rules:
 
@@ -1241,6 +1452,7 @@ Each physical G300 camera usually has multiple video sub-stream nodes, such as D
 
 Single G300 sub-stream example:
 
+{% code collapsedlinecount="10" %}
 ```mermaid
 flowchart LR
     A[One physical G300 camera<br/>orbbec_cam_num = 0] --> B[Depth<br/>cam-type=Depth<br/>VC 0]
@@ -1252,9 +1464,11 @@ flowchart LR
     D --> V2["/dev/videoZ"]
     E --> V3["/dev/videoN"]
 ```
+{% endcode %}
 
 Typical G300 subnode:
 
+{% code collapsedlinecount="10" %}
 ```dts
 g2m0_0: g2m0@66 {
     status = "okay";
@@ -1286,6 +1500,7 @@ g2m0_0: g2m0@66 {
     };
 };
 ```
+{% endcode %}
 
 Modification rules:
 
@@ -1325,6 +1540,7 @@ Pipe selection rules:
 
 MAX9296 reference data flow, suitable for 2-link deserializers such as FG96/2CH:
 
+{% code collapsedlinecount="10" %}
 ```mermaid
 flowchart LR
     subgraph L0["Link A: dser-link-port=\"a\""]
@@ -1361,11 +1577,13 @@ flowchart LR
     CA --> VI["Jetson NVCSI / VI<br/>vc-id distinguishes sub-streams"]
     CB --> VI
 ```
+{% endcode %}
 
 In common MAX9296 reference overlays, the four sub-streams of the same link enter the same `port-index`, and `vc-id` distinguishes Depth/RGB/IR\_L/IR\_R. Different MAX9296 chips or different physical outputs are assigned to different `port-index` values. If only Link A is enabled, keeping Depth/RGB/IR\_L/IR\_R as `vc-id = 0/1/2/3` is usually the most intuitive configuration. For Link B, Depth/RGB/IR\_L/IR\_R are usually kept as `vc-id = 3/2/1/0`, so Link A and Link B can start Depth and RGB at the same time. If Link A and Link B share the same CSI output and one deserializer, two cameras cannot enable all four streams at the same time because a single Jetson CSI path has only VC0-VC3 and the deserializer pipe count is also insufficient.
 
 MAX96712 reference data flow, suitable for 4-link deserializers such as Leopard/MIC-FG-8G:
 
+{% code collapsedlinecount="10" %}
 ```mermaid
 flowchart LR
     subgraph LA["Link A"]
@@ -1393,11 +1611,13 @@ flowchart LR
     OA --> VI["Jetson NVCSI / VI"]
     OB --> VI
 ```
+{% endcode %}
 
 When MAX96712 uses `csi-mode = "2x4"` and keeps `is_port_b_connected`, the driver maps Link A/B pipes to one CSI output and Link C/D pipes to another CSI output. A common Leopard overlay combination is Link A/B using `port-index = <0>` and Link C/D using `port-index = <2>`. If the board has a second MAX96712, later CSI ports such as `<4>` and `<6>` are used.
 
 If MAX96712 uses `csi-mode = "4x2"` and keeps `is_port_b_connected`, the data flow can be understood as each link being closer to an independent CSI controller:
 
+{% code collapsedlinecount="10" %}
 ```mermaid
 flowchart LR
     A["Link A<br/>4 VCs"] --> PA["pipe 0~3"] --> OA["CSI Controller 0"]
@@ -1409,9 +1629,11 @@ flowchart LR
     OC --> VI
     OD --> VI
 ```
+{% endcode %}
 
 If MAX96712 uses `csi-mode = "4x2"` but `is_port_b_connected` is commented out or removed, the driver outputs through two CSI controller groups: Link A/B map to Controller0, and Link C/D map to Controller1. In this case, two links in the same group must be distinguished through `vc-id` and endpoint topology. Do not simply treat the four links as four independent CSI outputs.
 
+{% code collapsedlinecount="10" %}
 ```mermaid
 flowchart LR
     subgraph G0["CSI output group 0"]
@@ -1431,6 +1653,7 @@ flowchart LR
     OA --> VI["Jetson NVCSI / VI"]
     OB --> VI
 ```
+{% endcode %}
 
 The `vc-id` values of different links in the reference DTS are not necessarily written as 0/1/2/3 in Depth/RGB/IR\_L/IR\_R order. The reference templates reverse the target VC order of Link B or Link D so cameras on four links can start Depth and RGB at the same time. When adapting new hardware, do not check only `cam-type`; check `vc-id`, `port-index`, and `bus-width` together in the sensor endpoint, NVCSI input endpoint, and VI endpoint of the same sub-stream.
 
@@ -1438,9 +1661,11 @@ The `vc-id` values of different links in the reference DTS are not necessarily w
 
 The G300 video path has three device tree segments:
 
+{% code collapsedlinecount="10" %}
 ```
 G300 sensor endpoint -> NVCSI input endpoint -> NVCSI output endpoint -> VI endpoint
 ```
+{% endcode %}
 
 They are connected through `remote-endpoint`. For new hardware, make sure:
 
@@ -1469,15 +1694,19 @@ This mapping is for reference boards only. For custom carriers, use the schemati
 
 FG96-style path:
 
+{% code collapsedlinecount="10" %}
 ```dts
 sysfs-device-tree = "/sys/firmware/devicetree/base/bus@0/i2c@3180000/tca9546@70/i2c@0/g2m0@66";
 ```
+{% endcode %}
 
 Leopard/MIC-style path:
 
+{% code collapsedlinecount="10" %}
 ```dts
 sysfs-device-tree = "/sys/firmware/devicetree/base/bus@0/i2c@31e0000/g2m0@66";
 ```
+{% endcode %}
 
 Rules:
 
@@ -1490,6 +1719,7 @@ Rules:
 
 Common reference fields:
 
+{% code collapsedlinecount="10" %}
 ```dts
 #define CAM0_PWDN TEGRA234_MAIN_GPIO(H, 6)
 
@@ -1497,6 +1727,7 @@ reset-gpios = <&gpio CAM0_PWDN GPIO_ACTIVE_HIGH>;
 fsync_mfp_index = <2>;
 pps_mfp_index = <9>;
 ```
+{% endcode %}
 
 For new hardware:
 
@@ -1509,36 +1740,46 @@ For new hardware:
 
 Rebuild after modifying DTS:
 
+{% code collapsedlinecount="10" %}
 ```bash
 ./build_all.sh 6.2 Linux_for_Tegra/source
 ```
+{% endcode %}
 
 Common JP6.2 output path:
 
+{% code collapsedlinecount="10" %}
 ```bash
 Linux_for_Tegra/source/kernel-devicetree/generic-dts/dtbs/*.dtbo
 ```
+{% endcode %}
 
 Common JP6.0 output path:
 
+{% code collapsedlinecount="10" %}
 ```bash
 Linux_for_Tegra/source/nvidia-oot/device-tree/platform/generic-dts/dtbs/*.dtbo
 ```
+{% endcode %}
 
 Common JP7.2 output path:
 
+{% code collapsedlinecount="10" %}
 ```bash
 Linux_for_Tegra/source/build/nvidia-public/devicetree/generic-dtbs/*.dtbo
 ```
+{% endcode %}
 
 After copying the new `.dtbo` to `gmsl-driver-jetson`, update the target install script to copy your new filename. Example:
 
+{% code collapsedlinecount="10" %}
 ```bash
 sudo cp tegra234-p3737-camera-g300-custom-overlay.dtbo /boot/tegra234-p3737-camera-g300-overlay.dtbo
 sudo /opt/nvidia/jetson-io/config-by-hardware.py -n 2="Jetson Orbbec Camera G335Lg"
 sudo depmod
 sudo reboot
 ```
+{% endcode %}
 
 If you change `overlay-name`, also update the name passed to `config-by-hardware.py -n`.
 
@@ -1548,39 +1789,33 @@ Do not start with `/dev/video*`. Verify in this order:
 
 1.  Check whether the deserializer I2C address can be detected.
 
-    ```bash
-    i2cdetect -l
-    sudo i2cdetect -y <bus>
-    ```
+    <pre class="language-bash" data-collapsed-line-count="10"><code class="lang-bash">i2cdetect -l
+    sudo i2cdetect -y &#x3C;bus>
+    </code></pre>
 2.  Check whether the overlay is enabled.
 
-    ```bash
-    ls /boot | grep g300
+    <pre class="language-bash" data-collapsed-line-count="10"><code class="lang-bash">ls /boot | grep g300
     grep -n "FDTOVERLAYS" /boot/extlinux/extlinux.conf
-    ```
+    </code></pre>
 3.  Check deserializer driver probe logs.
 
-    ```bash
-    dmesg | grep -i max9296
+    <pre class="language-bash" data-collapsed-line-count="10"><code class="lang-bash">dmesg | grep -i max9296
     dmesg | grep -i max96712
-    ```
+    </code></pre>
 4.  Check G300 device tree parsing.
 
-    ```bash
-    dmesg | grep -i "g300 devicetree parse"
+    <pre class="language-bash" data-collapsed-line-count="10"><code class="lang-bash">dmesg | grep -i "g300 devicetree parse"
     dmesg | grep -i "orbbec gmsl"
-    ```
+    </code></pre>
 5.  Check video nodes.
 
-    ```bash
-    v4l2-ctl --list-devices
+    <pre class="language-bash" data-collapsed-line-count="10"><code class="lang-bash">v4l2-ctl --list-devices
     ls /dev/video*
-    ```
+    </code></pre>
 6.  Verify streaming.
 
-    ```bash
-    v4l2-ctl -d /dev/video0 --stream-mmap
-    ```
+    <pre class="language-bash" data-collapsed-line-count="10"><code class="lang-bash">v4l2-ctl -d /dev/video0 --stream-mmap
+    </code></pre>
 
 #### 16.11 Common Adaptation Errors
 
@@ -1604,40 +1839,50 @@ The safest adaptation strategy is to enable only one camera, one deserializer, a
 
 Symptom:
 
+{% code collapsedlinecount="10" %}
 ```
 aarch64-buildroot-linux-gnu-gcc: No such file or directory
 ```
+{% endcode %}
 
 Fix:
 
+{% code collapsedlinecount="10" %}
 ```bash
 ls l4t-gcc/6.2/bin/aarch64-buildroot-linux-gnu-gcc
 ```
+{% endcode %}
 
 If it does not exist, download the toolchain again as described in section 4.
 
 On JetPack 7.2 the compiler prefix is different. Check and download the `x-tools` toolchain instead:
 
+{% code collapsedlinecount="10" %}
 ```bash
 ls l4t-gcc/7.2/x-tools/aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-gcc
 ```
+{% endcode %}
 
 #### 17.2 Install Script Cannot Find `.ko`
 
 Symptom:
 
+{% code collapsedlinecount="10" %}
 ```
 cp: cannot stat 'g300.ko': No such file or directory
 ```
+{% endcode %}
 
 Fix:
 
 Make sure you are in the correct Jetson directory:
 
+{% code collapsedlinecount="10" %}
 ```bash
 cd ~/gmsl-driver-jetson
 ls g300.ko obc_max9296.ko obc_max96712.ko
 ```
+{% endcode %}
 
 If the files do not exist, package and transfer again as described in section 7.
 
@@ -1645,9 +1890,11 @@ If the files do not exist, package and transfer again as described in section 7.
 
 Symptom:
 
+{% code collapsedlinecount="10" %}
 ```
 cp: cannot stat 'tegra234-xxxx.dtb': No such file or directory
 ```
+{% endcode %}
 
 Fix:
 
@@ -1659,6 +1906,7 @@ If there are no video nodes after reboot, check whether the base DTB also needs 
 
 Check in order:
 
+{% code collapsedlinecount="10" %}
 ```bash
 dmesg | grep -i orbbec
 dmesg | grep -i g300
@@ -1667,6 +1915,7 @@ dmesg | grep -i max96712
 lsmod | grep g300
 ls /boot | grep g300
 ```
+{% endcode %}
 
 Read `dmesg` errors to identify why video node registration failed.
 
@@ -1699,18 +1948,22 @@ Check first:
 
 The install scripts back up original files as `.orig`, for example:
 
+{% code collapsedlinecount="10" %}
 ```
 /boot/Image.orig
 /boot/dtb/kernel_*.dtb.orig
 /lib/modules/$(uname -r)/updates/.../*.ko.orig
 ```
+{% endcode %}
 
 To restore, copy the `.orig` files back to the original names, then run:
 
+{% code collapsedlinecount="10" %}
 ```bash
 sudo depmod
 sudo reboot
 ```
+{% endcode %}
 
 Confirm paths and filenames before overwriting files.
 
@@ -1724,9 +1977,8 @@ If you are unsure what to choose, use this flow:
 4. Prepare `Linux_for_Tegra/source`.
 5.  Build:
 
-    ```bash
-    ./build_all.sh 6.2 Linux_for_Tegra/source
-    ```
+    <pre class="language-bash" data-collapsed-line-count="10"><code class="lang-bash">./build_all.sh 6.2 Linux_for_Tegra/source
+    </code></pre>
 6. Run the JP6.2 `copy_to_jetson_ssh.sh` to package `gmsl-driver-jetson`. If the script version does not match, package manually as described in section 7.
 7. Copy the package to Jetson with `scp`.
 8. Select the install script according to your hardware.
@@ -1759,6 +2011,7 @@ For JetPack 7.2, prepare the `x-tools` toolchain and `r39` sources (with the ext
 
 Run on the target Jetson:
 
+{% code collapsedlinecount="10" %}
 ```bash
 uname -r
 lsmod | grep -E "g300|obc_max9296|obc_max96712"
@@ -1771,6 +2024,7 @@ ls /dev/video*
 v4l2-ctl -d /dev/video0 --list-formats-ext
 v4l2-ctl -d /dev/video0 --stream-mmap
 ```
+{% endcode %}
 
 After all commands pass, driver installation and basic stream verification are complete.
 
@@ -1784,3 +2038,5 @@ After all commands pass, driver installation and basic stream verification are c
 * [Orbbec MIPI camera platform driver](https://github.com/orbbec/MIPI_Camera_Platform_Driver)
 * [G300 Series GMSL Camera Driver Quick Start Guide](https://github.com/orbbec/MIPI_Camera_Platform_Driver/blob/main/doc/Orbbec_G300_Series_GMSL_Camera_Driver_Quick_Start_Guide.md)
 * [Official Gemini 345Lg datasheet](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2026/01/05091746/Gemini-345Lg-Datasheet-V2.0.pdf)
+
+</details>

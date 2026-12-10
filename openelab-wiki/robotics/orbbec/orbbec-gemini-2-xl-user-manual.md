@@ -1,4 +1,96 @@
-# Orbbec Gemini 2 XL User Manual
+---
+description: >-
+  Connect the Gemini 2 XL camera to OBox, distinguish PoE and non-PoE SKUs, use
+  the supported SDK v1 branch and verify a first depth stream.
+---
+
+# Orbbec Gemini 2 XL: OBox setup and PoE variant guide
+
+{% hint style="info" %}
+[**View Orbbec Gemini 2 XL Long-Range RGB-D Depth Camera on OpenELAB**](https://openelab.io/products/orbbec-gemini-2-xl-long-range)
+
+**SKU:** `ORBBEC-Gemini-2XL`
+
+[**View Orbbec Gemini 2 XL Long-Range RGB-D Depth Camera on OpenELAB**](https://openelab.io/products/orbbec-gemini-2-xl-long-range)
+
+**SKU:** `ORBBEC-Gemini-2XL-POE`
+
+**Model / option:** Gemini 2 XL system, Without POE and With POE sales options. Verify the label and installed firmware before commissioning.
+{% endhint %}
+
+## Product overview
+
+Gemini 2 XL is a camera-plus-OBox system. Its camera links to the OBox Device port; the OBox provides the host connection and processing. The OpenELAB listing offers separate **Without POE** and **With POE** versions. Confirm the purchased option before choosing the supply path. [Manufacturer datasheet](https://d1cd332k3pgc17.cloudfront.net/wp-content/uploads/2023/12/ORBBEC_Datasheet_Gemini-2-XL.pdf).
+
+## Applications
+
+Longer-range RGB-D capture, measurement prototypes and robot perception. Characterize the actual target and working mode; a long maximum output range does not imply uniform accuracy across that range.
+
+## Specifications
+
+| Parameter                    | Gemini 2 XL                                                     |
+| ---------------------------- | --------------------------------------------------------------- |
+| Manufacturer models          | G30056-66 / G30056-86 (PoE)                                     |
+| System                       | Gemini 2 VL camera + OBox                                       |
+| Depth / ideal unbinned range | 0.4–20 m / 0.4–10 m                                             |
+| Unbinned depth profile       | 1280 × 800 at 5 or 10 fps                                       |
+| Binned sparse profile        | 640 × 400, up to 20 fps                                         |
+| Data                         | USB 2.0 Type-C or Gigabit Ethernet through OBox                 |
+| DC supply                    | 12 V / 2 A                                                      |
+| PoE option                   | IEEE 802.3at PoE+; not available merely because Ethernet exists |
+| Operating ambient            | 0–40 °C; non-condensing                                         |
+
+[Datasheet, pp. 3–5](https://d1cd332k3pgc17.cloudfront.net/wp-content/uploads/2023/12/ORBBEC_Datasheet_Gemini-2-XL.pdf). In unbinned modes, do not request the 30 fps profile used by a Gemini 2 L USB camera.
+
+## Hardware and connections
+
+With power off, attach the supplied camera-to-OBox Type-C cable to **to Device**, then the supplied OBox-to-host cable to **to Host**. Use the supplied **12 V / 2 A DC adapter** for the first run of either option. The USB cables described in this system are data connections, not a substitute for OBox power. The manual recommends no more than 2 m per specified USB cable path. [Connections and cable guide](https://d1cd332k3pgc17.cloudfront.net/wp-content/uploads/2023/12/ORBBEC_Datasheet_Gemini-2-XL.pdf).
+
+For the verified **With POE** version only, the documented network power path requires **802.3at PoE+**, with a 30 W source class. Do not infer PoE capability from the RJ45 port or from the non-PoE SKU. Keep the sync connector disconnected during initial capture.
+
+## Software and development resources
+
+Use **Orbbec SDK v1** for Gemini 2 XL. The SDK v2 support matrix explicitly lists this model as unsupported by v2 while pointing to v1 for new XL integrations. Download a v1 package whose release notes include Gemini 2 XL and retain its Viewer and runtime files together. [Cross-version support matrix](https://github.com/orbbec/OrbbecSDK_v2) · [SDK v1 releases](https://github.com/orbbec/OrbbecSDK/releases).
+
+Log the OBox/camera firmware and selected v1 package version. Do not flash Gemini 2 or 2 L firmware onto the XL system, and do not copy a v2 Python example without confirming the v1 API contract.
+
+## Getting started
+
+1. Verify the SKU and OBox labels. Connect camera → OBox **to Device**, OBox **to Host** → PC, then the supplied DC adapter.
+2. Install the SDK **v1** package with XL support. Open its Viewer, select the XL device and record its serial/firmware information.
+3. Stop streams before changing the depth work mode. Select **Unbinned Sparse Default** and **1280 × 800 at 10 fps, Y16**, with depth units set to **1.0 mm** when that option is exposed by the documented firmware.
+4. Aim at a textured matte target about 1 m away and start depth alone. Add **1280 × 800 at 10 fps MJPEG** color only after the depth baseline is stable.
+5. Save a short capture and record actual enabled profiles. For 15/20 fps operation, select the documented reduced-resolution binned sparse mode instead of forcing a full-resolution profile.
+
+**Expected result:** the XL system enumerates through the OBox and produces a changing depth image at the selected 10 fps profile. Verify the actual scale metadata before using values in measurements. [Manufacturer initialization settings, p. 6](https://d1cd332k3pgc17.cloudfront.net/wp-content/uploads/2023/12/ORBBEC_Datasheet_Gemini-2-XL.pdf).
+
+## Troubleshooting and FAQs
+
+| Symptom                              | Checks and recovery                                                                                             |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| USB connected but no camera          | Check OBox DC power and the to Device / to Host port assignments.                                               |
+| Camera not listed in SDK v2          | Use the supported SDK v1 branch; this is not evidence that the camera is defective.                             |
+| Ethernet works but PoE does not      | Confirm the With POE SKU/model and an 802.3at PoE+ source.                                                      |
+| Full-resolution 30 fps fails         | XL unbinned profiles are 5/10 fps; choose a documented mode instead.                                            |
+| Depth distance is scaled incorrectly | Read the configured depth unit and metadata before conversion; avoid applying a fixed unit from another camera. |
+
+## Downloads and technical documents
+
+* [Gemini 2 XL datasheet v1.0, OBox wiring and drawings](https://d1cd332k3pgc17.cloudfront.net/wp-content/uploads/2023/12/ORBBEC_Datasheet_Gemini-2-XL.pdf)
+* [SDK v1 releases](https://github.com/orbbec/OrbbecSDK/releases)
+* [SDK v1/v2 compatibility comparison](https://github.com/orbbec/OrbbecSDK_v2)
+
+The retained original manual follows below.
+
+## References and validation
+
+Sources and catalog identity reviewed on 9 December 2026. The first-run procedure is source-reviewed; software compilation and physical camera tests were not performed. Record the serial number, firmware, SDK/Viewer version, transport, stream profile and test scene when reproducing it. Return to the [Orbbec product guides](./).
+
+<details>
+
+<summary>Retained technical reference and original illustrations</summary>
+
+The reference below preserves the earlier material and its links. Use the model-specific commissioning guide above and the cited revision for current compatibility and limits.
 
 ### Orbbec Gemini 2 XL Long range with high quality depth data output
 
@@ -44,8 +136,6 @@ data connectivity
 * Multi-camera synchronization
 
 Parameter Specifications Model G30056-66 /G30056-86 (PoE) VID/PID 0x2BC5/0x0671 Technology Infrared Enhanced Stereo Shutter Type IR: Global Shutter; Color: Global Shutter Wavelength 850nm Mode Resolution FoV FPS Range Format Unbinned Dense Default 1280 x 800 H 91° V 66° 5, 10 0.4m - 20m Optimal Range: 0.40m – 10m Y16/RVL 640 x 400 5, 10 Unbinned Sparse Default 1280 x 800 5, 10 0.4m - 20m Optimal Range: 0.40m – 10m640 x 400 5, 10 Binned Sparse Default 640 x 400 5, 10, 15, 20 Optimal Range: 0.4m – 5.0m RGB\* 1280 x 800 H 94° V 68° 5, 10, 15, 20 RGB888/ MJPEG 1280 x 720 5, 10, 15, 20 800 x 600 5, 10, 15, 20 640 x 400 5, 10, 15, 20 RGB888/ YUYV/ MJPEG640 x 360 5, 10, 15, 20 Depth Accuracy: ≤ 2% (1280 x 800 @ 4m & 81% ROI). The test object has a reflectivity > 80% plane, and the reference range is 81% FoV (81% FoV is the remaining center 81% of the depth map area after cropping 5% of the top and bottom of the depth map). The root mean square of the distance sequence from all valid points in the area to the best-fit point of the fitted plane is calculated. Depending on the application environment, the camera can provide depth measurement data of more than 60m (with a depth unit set to 1mm), and the actual accuracy varies with distance and the object being measured. \* Acquisition of RGB images at 15/20fps is supported only in Binned Sparse Default mode. Parameter Specifications Baseline 100mm IMU 6 DoF; Frequency range: 50-2,000Hz. Data format: float Mirror Mode Supported, non-mirror by default Processing OBox Computing Module Data Connection USB 2.0 USB Type-C/Gigabit Ethernet Operating Modes Unbinned Dense Default: High accuracy and High-density depth data. Unbinned Sparse Default: Balanced depth accuracy and power consumption. Binned Sparse Default: Low power mode, supports 20fps. Power Input DC: 12V/2A PoE+: 802.3at (30W Max) Power Consumption DC: Average < 6W (Peak 12W) PoE: Average < 7W (Peak 14W) Operating Environment 0°C - 40°C, < 90%RH (non-condensing), Indoor/Outdoor Supported Functions D2C, Multi-Camera Sync Dimensions (&#x57;_&#x48;_&#x44;) Camera: 124mm x 29mm x 26mm OBox: 130mm x 22.5mm x 71mm Weight Camera: 152g OBox: 279g Certifications Class 1, RoHS, FCC, CE, Reach Installation Camera: 1 x ¼-20UNC, 2 x M4 OBox: 4 x M3
-
-
 
 ### 2 Product Specifications
 
@@ -163,7 +253,7 @@ Depth Field of View (Depth FOV) at any distance (Z) can be calculated using the 
 
 1. cx, fx, and width parameters are obtained through the SDK depth intrinsic for the relevant camera parameters, and each depth camera parameters are not the same. 2. At different distances, the depth FoV is different. The farther the distance, the greater the depth FoV. 10. Field of View Illustration The image below shows the depth camera field-of-view, or the angles that the sensors “see”. This diagram shows the IR camera.
 
-Term Definition D2C Depth to Color function maps each pixel on a depth map to the corresponding color image according to the intrinsic and extrinsic parameters of depth camera and color camera. Depth Depth video streams are like color video streams except each pixel has a value representing the distance away from the sensor instead of color information. Depth Camera Includes the external interface and the depth imaging module, which is generally composed of the infrared projector, the infrared camera, and the depth computing processor. FOV Field of View (FoV) describes the angular extent of a given scene that is captured by a camera, which can be measured in horizontal, vertical, or diagonal. I2C I2C bus refers to a kind of simple bidirectional two-wire synchronous serial bus developed by Philips. It can be used for transferring information among devices connected to the bus with two wires. IR Camera Infrared camera. IR Flood IR floodlights are used to illuminate the environment. ISP Image signal processor, which is used for image post-processing. MIPI Mobile Industry Processor Interface (MIPI) is an open standard and specification formulated by the MIPI Alliance for mobile application processors. PCBA Circuit board that includes the depth computing processor, memory, and other electronic devices. Point Cloud A point cloud is a discrete set of data points in space. SoC System on Chip, an integrated circuit (IC) that integrates all components of a computing system. TBD To Be Determined. In the context of this document, information will be available in a later revision.
+Term Definition D2C Depth to Color function maps each pixel on a depth map to the corresponding color image according to the intrinsic and extrinsic parameters of depth camera and color camera. Depth Depth video streams are like color video streams except each pixel has a value representing the distance away from the sensor instead of color information. Depth Camera Includes the external interface and the depth imaging module, which is generally composed of the infrared projector, the infrared camera, and the depth computing processor. FOV Field of View (FoV) describes the angular extent of a given scene that is captured by a camera, which can be measured in horizontal, vertical, or diagonal. I2C I2C bus refers to a kind of simple bidirectional two-wire synchronous serial bus developed by Philips. It can be used for transferring information among devices connected to the bus with two wires. IR Camera Infrared camera. IR Flood IR floodlights are used to illuminate the environment. ISP Image signal processor, which is used for image post-processing. MIPI Mobile Industry Processor Interface (MIPI) is an open standard and specification formulated by the MIPI Alliance for mobile application processors. PCBA Circuit board that includes the depth computing processor, memory, and other electronic devices. Point Cloud A point cloud is a discrete set of data points in space. SoC System on Chip, an integrated circuit (IC) that integrates all components of a computing system. Not specified in the original reference To Be Determined. In the context of this document, information will be available in a later revision.
 
 ### 11 Glossary of Terms
 
@@ -177,3 +267,5 @@ your sales representative to obtain the latest Orbbec 3D product specifications.
 * [Orbbec SDK ROS 1 wrapper](https://github.com/orbbec/OrbbecSDK_ROS1)
 * [Orbbec SDK Python wrapper](https://github.com/orbbec/pyorbbecsdk)
 * [Official Gemini 2 XL datasheet](https://orbbec.com/wp-content/uploads/2023/12/ORBBEC_Datasheet_Gemini-2-XL.pdf)
+
+</details>
