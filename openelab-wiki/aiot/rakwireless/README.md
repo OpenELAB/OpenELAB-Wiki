@@ -1,8 +1,7 @@
 ---
 description: >-
-  RAKwireless RAK10724 battery-powered development guide: module inventory,
-  power, LoRaWAN configuration, payloads, decoders, troubleshooting and official
-  resources.
+  RAKwireless engineering guides: WisBlock, WisMesh, WisTrio and WisGate product
+  specifications, LoRaWAN, cellular IoT, setup and troubleshooting.
 ---
 
 # RAKwireless
@@ -11,7 +10,7 @@ RAKwireless develops modular hardware and gateways for low-power wireless networ
 
 [Browse RAKwireless products on OpenELAB](https://openelab.io/collections/brands-rak-wirelss)
 
-### Popular product guides
+#### Popular product guides
 
 Products in the OpenELAB Top200 net-sales snapshot for 17 August–17 November 2026, ordered by their original sales rank. Shared model-family guides appear once; match the exact model, SKU and purchased option. This dated sales order is separate from manufacturer website-traffic ranking.
 
@@ -19,19 +18,28 @@ Products in the OpenELAB Top200 net-sales snapshot for 17 August–17 November 2
 | ------------------------------------------------------------------------------------------------------- | -------------------- |
 | [RAK10724 battery-powered WisMesh booster kit: power and Meshtastic setup](rak10724-battery-powered.md) | Rak-115280           |
 
-### RAK10724 development reference
+#### RAK10724 development reference
 
 The expanded RAK10724 guide distinguishes its battery-powered WisBlock installation from externally powered devices. Use its module inventory, power path, regional LoRaWAN setup, payload/decoder reference and source-linked maintenance resources to establish a first uplink before adding an application.
 
 Match the exact module, antenna band and network configuration. Source review and static checks are recorded separately from device, network and battery-life tests.
 
-### Product range
+#### Detailed engineering guides
+
+Use these individual model references for specifications, official illustrations, setup and commissioning, code or configuration examples, troubleshooting, and direct manufacturer documentation:
+
+* [RAK4631 Arduino WisBlock Core — full pinout, LoRaWAN, Meshtastic and bootloader](rak-rak4631-wisblock-lpwan-module-arduino.md)
+* [RAK4631 WisMesh Starter Kit — assembly, firmware, two-node testing and BLE configuration](rak-rak4631-wisblock-meshtastic-starter-kit-for-lora.md)
+* [RAK5010-BG95 WisTrio LTE-M / NB-IoT Tracker — AT commands, GNSS and BLE](rak-rak5010-bg95-wistrio-nb-iot-tracker-pro-quectel.md)
+* [RAK7289V2 / CV2 WisGate Edge Pro — outdoor gateway commissioning and LoRaWAN infrastructure](rak-rak7289v2-wisgate-edge-pro-outdoor-lorawan-gateway.md)
+
+#### Product range
 
 * WisBlock core, base, sensor, and I/O modules
 * WisDuo LoRa and LoRaWAN modules and evaluation boards
 * WisGate gateways and WisMesh Meshtastic devices
 
-### Product families and examples
+#### Product families and examples
 
 | Product                      | Typical use                                       | Links                                                                                      |
 | ---------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -40,13 +48,13 @@ Match the exact module, antenna band and network configuration. Source review an
 | RAK3172 breakout board       | Evaluating the RAK3172 wireless platform          | [OpenELAB product](https://openelab.io/products/rakwireless-rak3172-breakout-board-868mhz) |
 | RAK19001 dual-I/O base       | Larger modular WisBlock sensor and I/O projects   | [OpenELAB product](https://openelab.io/products/rakwireless-wisblock-dual-io-base-1)       |
 
-### Popular applications
+#### Popular applications
 
 * Build low-power environmental and agricultural sensor nodes.
 * Prototype LoRaWAN devices and connect them through gateways.
 * Deploy off-grid messaging, tracking, and mesh-network experiments.
 
-### Manufacturer resources
+#### Manufacturer resources
 
 * [RAKwireless product ecosystem](https://store.rakwireless.com/)
 
