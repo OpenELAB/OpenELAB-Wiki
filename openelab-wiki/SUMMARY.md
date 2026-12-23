@@ -559,6 +559,7 @@
   * [RDK S600 Camera Expansion Board: eight-link GMSL and power reference](aiot/d-robotics/rdk-s600-camera-expansion-board-reference.md)
   * [RDK S600 MCU Port Expansion Board: CAN ownership and pin reference](aiot/d-robotics/rdk-s600-mcu-port-expansion-board-reference.md)
   * [D-Robotics RDK S600 Module: MS6 Specifications and Carrier Integration Reference](aiot/d-robotics/rdk-s600-module.md)
+  * [D-Robotics RDK X5 Practical Development Tutorials](aiot/d-robotics/d-robotics-rdk-x5-practical-development-tutorials.md)
 * [Banana Pi](aiot/banana-pi/README.md)
   * [Banana Pi BPI-R4 Pro 8X: image selection and first network setup](aiot/banana-pi/bpi-r4-pro-8x.md)
 * [NVIDIA](aiot/nvidia/README.md)
