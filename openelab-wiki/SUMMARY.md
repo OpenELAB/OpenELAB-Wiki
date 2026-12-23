@@ -574,7 +574,7 @@
   * [RAK2270 LoRaWAN Sticker Tracker Engineering Guide](aiot/rakwireless/rak-rak2270-lorawan-sticker-tracker.md)
   * [RAK2287 WisLink LPWAN Concentrator Raspberry Pi 4 Kit Engineering Guide](aiot/rakwireless/rak-rak2287-lorawan-raspberry-pi-4-kit.md)
   * [RAKwireless RAK2461 WisNode Bridge IO Lite](aiot/rakwireless/rak-rak2461-wisnode-bridge-io-lite.md)
-  * [RAK4631 WisBlock LPWAN Module Arduino Engineering Guide](aiot/rakwireless/rak-rak4631-wisblock-lpwan-module-arduino.md)
+  * [RAK4631 WisBlock LPWAN Module Engineering Guide](aiot/rakwireless/rak-rak4631-wisblock-lpwan-module-arduino.md)
   * [RAK4631 WisBlock Meshtastic Starter Kit Engineering Guide](aiot/rakwireless/rak-rak4631-wisblock-meshtastic-starter-kit-for-lora.md)
   * [RAKwireless RAK5010-BG95 WisTrio NB-IoT Tracker Pro Quectel](aiot/rakwireless/rak-rak5010-bg95-wistrio-nb-iot-tracker-pro-quectel.md)
   * [RAKwireless RAK7201 WisNode IoT Button 4K](aiot/rakwireless/rak-rak7201-wisnode-iot-button-4k.md)
