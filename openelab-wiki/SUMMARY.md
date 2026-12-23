@@ -577,7 +577,7 @@
   * [RAK4631 WisBlock LPWAN Module Engineering Guide](aiot/rakwireless/rak-rak4631-wisblock-lpwan-module-arduino.md)
   * [RAK4631 WisBlock Meshtastic Starter Kit Engineering Guide](aiot/rakwireless/rak-rak4631-wisblock-meshtastic-starter-kit-for-lora.md)
   * [RAKwireless RAK5010-BG95 WisTrio NB-IoT Tracker Pro Quectel](aiot/rakwireless/rak-rak5010-bg95-wistrio-nb-iot-tracker-pro-quectel.md)
-  * [RAKwireless RAK7201 WisNode IoT Button 4K](aiot/rakwireless/rak-rak7201-wisnode-iot-button-4k.md)
+  * [RAK7201 WisNode Button 4K Engineering Guide](aiot/rakwireless/rak-rak7201-wisnode-iot-button-4k.md)
   * [RAK7268CV2 WisGate Edge Lite 2 Indoor LoRaWAN Gateway Engineering Guide](aiot/rakwireless/rak-rak7268cv2-lorawan-wisgate-edge-lite-2-indoor-gateway.md)
   * [RAKwireless RAK7289V2 WisGate Edge Pro Outdoor LoRaWAN Gateway](aiot/rakwireless/rak-rak7289v2-wisgate-edge-pro-outdoor-lorawan-gateway.md)
   * [RAKwireless RAK7393 WisGate Mioty Outdoor Gateway with LoRa](aiot/rakwireless/rak-rak7393-wisgate-mioty-outdoor-gateway-with-lora.md)

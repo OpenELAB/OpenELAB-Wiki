@@ -1,62 +1,77 @@
 ---
-description: >-
-  OpenELAB engineering guide for RAK7201 WisNode IoT Button 4K, with official
-  RAKwireless documentation, model-specific setup, verification steps,
-  troubleshooting and integration notes.
 keywords:
-  - RAK7201 WisNode IoT Button 4K
-  - RAKwireless RAK7201 WisNode IoT Button 4K setup
-  - RAK7201 WisNode IoT Button 4K datasheet
-  - RAK7201 WisNode IoT Button 4K LoRaWAN
+  - RAK7201 WisNode Button 4K
+  - RAKwireless setup
+  - LoRaWAN
+description: >-
+  Complete RAK7201 guide covering four-button LoRaWAN operation, regional bands,
+  battery behavior, provisioning, firmware upgrade with RAK DFU, AT commands and
+  troubleshooting.
 ---
 
-# RAKwireless RAK7201 WisNode IoT Button 4K
+# RAK7201 WisNode Button 4K Engineering Guide
 
 {% hint style="info" %}
-**Exact model:** RAK7201 WisNode IoT Button 4K
-
-This page is an OpenELAB engineering guide for RAK7201 WisNode IoT Button 4K. It consolidates the official RAKwireless product and documentation sources below with model-specific commissioning checks. Confirm the exact regional, frequency, channel, antenna and hardware revision before wiring or deploying.
+This guide consolidates the current official RAKwireless documentation for the exact model and adds OpenELAB verification checkpoints, integration boundaries and troubleshooting.
 {% endhint %}
 
-## Official sources
+## Official source set
 
-* [RAKwireless product page](https://store.rakwireless.com/products/wisnode-button-4k-rak7201)
-* [RAKwireless official documentation](https://docs.rakwireless.com/product-categories/wisnode/rak7201/overview/)
-* [RAKwireless documentation center](https://docs.rakwireless.com/)
+* [RAK7201 overview](https://docs.rakwireless.com/product-categories/wisnode/rak7201/overview/)\n- [RAK7201 firmware upgrade guide](https://docs.rakwireless.com/product-categories/wisnode/rak7201/firmware-upgrade-guide/)\n- [RAK7201 documentation center](https://docs.rakwireless.com/product-categories/wisnode/rak7201/)\n- [RAK DFU downloads](https://downloads.rakwireless.com/)
 
-## Scope and intended use
+## Product overview
 
-This guide focuses on battery, regional radio settings, provisioning, payloads and field diagnostics. It is written for engineers who need a reproducible first result and clear boundaries between the exact model, related family products and optional accessories.
+RAK7201 is an indoor four-button LoRaWAN 1.0.2 remote trigger. Each button has an LED indicator. The official specification lists 43 × 57 × 15 mm dimensions, a 350 mAh rechargeable battery, approximately one-year battery life under documented conditions, 4.8 µA standby current and transmit current dependent on power, spreading factor and payload length.
 
-## Before you start
+Supported bands include IN865, EU868, AU915, US915, KR920 and AS923. Select the exact regional model before provisioning.
 
-Record the model label, hardware revision, regional band, firmware version, power supply, antenna and any connected host or gateway. Keep the official datasheet and quick-start page beside the workbench. Do not substitute another RAK model's pinout, firmware, power input or LoRaWAN region.
+## First deployment
 
-## Commissioning workflow
+1. Charge the device and record its regional model.
+2. Register it on the LoRaWAN network server using the device identifiers and keys.
+3. Configure the documented button event and payload decoder.
+4. Press one button near a gateway.
+5. Confirm the uplink, button identifier, frame counter and decoded event.
+6. Repeat for all four buttons and document the LED behavior.
 
-1. Inspect the official documentation and confirm the exact model option.
-2. Assemble with power removed. Verify connector orientation, polarity, antenna connection and enclosure requirements.
-3. Apply the documented power source and check the first status indicator or serial/USB enumeration.
-4. Configure only the interfaces listed for this model. Save a backup of settings before changing firmware or radio parameters.
-5. Perform one low-risk functional test, such as sensor readback, gateway status, serial loopback, button event, network join or packet-forwarder health.
-6. Record the result with firmware, region, timestamps and configuration files.
+Keep the node indoors within the specified operating environment. A button event is not confirmed until the network server receives and decodes it.
 
-## Integration notes
+## Firmware upgrade with RAK DFU
 
-For LoRaWAN, match region, sub-band, spreading-factor policy, join method, DevEUI/AppEUI/AppKey or the selected ABP parameters. For gateways, confirm channel plan, packet-forwarder mode, backhaul and antenna system. For WisBlock modules, confirm the base board, slot and library version. For bridges, preserve serial baud, parity, termination and payload encoding. For power accessories, verify voltage, current, charging and protection behavior before connecting the load.
+The official firmware guide uses Windows, a Micro USB cable, RAK DFU and a firmware `.bin` file.
+
+1. Download and unzip RAK DFU.
+2. Download and unzip the latest RAK7201 firmware.
+3. Connect the button to the PC over Micro USB.
+4. Hold button 1 until all four LEDs illuminate blue.
+5. Open RAK DFU and choose the correct serial port.
+6. Use the documented default baud rate of 115200.
+7. Select the `.bin` firmware file.
+8. Press Upgrade and wait. The official procedure may take up to two minutes.
+9. Do not disconnect the cable or cancel the process.
+10. Confirm the automatic restart, network join and clockwise LED sequence 1-2-4-3.
+
+## AT commands
+
+The official page includes an AT Command Manual. Use it for the exact configuration syntax and serial response format. Do not assume that a generic RAK WisNode command set applies to RAK7201.
+
+## Battery and event reliability
+
+Battery life depends on event frequency, transmit power, spreading factor, payload length, gateway coverage and temperature. Test the four-button event path at the intended distance and keep frame counters and decoded payload examples in the project record.
 
 ## Troubleshooting
 
-* **No power or status LED** — verify polarity, supply rating, switch position and any battery/UPS protection state.
-* **No network join or packets** — verify regional band, antenna, gateway channel plan, keys and firmware.
-* **Unexpected payload** — confirm the exact decoder, byte order, scaling and firmware version.
-* **Serial or sensor data missing** — check bus selection, voltage, baud/parity, pull-ups, termination and connector orientation.
-* **Range is poor** — inspect antenna frequency, connector gender, cable loss, mounting and legal EIRP.
-* **Firmware update fails** — use the exact model procedure, stable power and a documented recovery path.
+* **No LED or USB device** — charge the battery, replace the cable and check the correct configuration mode.
+* **DFU cannot find the device** — hold button 1 during connection and select the correct serial port.
+* **Upgrade appears stuck** — wait the full documented interval and do not disconnect power.
+* **Button uplink missing** — check region, keys, gateway coverage and decoder.
+* **Wrong button event** — verify payload version and button mapping.
+* **Battery drains quickly** — inspect repeated retries, poor coverage and event frequency.
 
-## Related OpenELAB coverage
+## Official diagrams and downloads
 
-* [RAKwireless manufacturer hub](./)
-* [RAKwireless product documentation map](/broken/pages/4WIhDtGM3XKUgz30hwTk)
+Use the official selector for product overview, quick start, firmware upgrade guide, AT command manual and datasheet. The firmware guide includes DFU screenshots for port selection, firmware selection, progress and successful LED behavior.
 
-**Validation status:** Official product and documentation links were taken from the supplied OpenELAB comparison workbook and reviewed on 23 December 2026. Hardware operation and firmware flashing were not performed in this authoring session.
+## Validation
+
+The official pages, diagrams, download selectors and procedures were reviewed on 23 December 2026. Hardware operation was not performed in this editing session.
