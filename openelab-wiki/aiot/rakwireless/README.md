@@ -10,7 +10,7 @@ RAKwireless develops modular hardware and gateways for low-power wireless networ
 
 [Browse RAKwireless products on OpenELAB](https://openelab.io/collections/brands-rak-wirelss)
 
-##### Popular product guides
+**Popular product guides**
 
 Products in the OpenELAB Top200 net-sales snapshot for 17 August–17 November 2026, ordered by their original sales rank. Shared model-family guides appear once; match the exact model, SKU and purchased option. This dated sales order is separate from manufacturer website-traffic ranking.
 
@@ -18,13 +18,13 @@ Products in the OpenELAB Top200 net-sales snapshot for 17 August–17 November 2
 | ------------------------------------------------------------------------------------------------------- | -------------------- |
 | [RAK10724 battery-powered WisMesh booster kit: power and Meshtastic setup](rak10724-battery-powered.md) | Rak-115280           |
 
-##### RAK10724 development reference
+**RAK10724 development reference**
 
 The expanded RAK10724 guide distinguishes its battery-powered WisBlock installation from externally powered devices. Use its module inventory, power path, regional LoRaWAN setup, payload/decoder reference and source-linked maintenance resources to establish a first uplink before adding an application.
 
 Match the exact module, antenna band and network configuration. Source review and static checks are recorded separately from device, network and battery-life tests.
 
-##### Detailed engineering guides
+**Detailed engineering guides**
 
 Use these individual model references for specifications, official illustrations, setup and commissioning, code or configuration examples, troubleshooting, and direct manufacturer documentation:
 
@@ -35,14 +35,17 @@ Use these individual model references for specifications, official illustrations
 * [RAK7393 WisGate Connect Outdoor — mioty, LoRaWAN, LTE, hardware and RAKPiOS](rak-rak7393-wisgate-mioty-outdoor-gateway-with-lora.md)
 * [RAK7431 WisNode Bridge Serial — RS485 Modbus polling, AT commands and MQTT](rak-rak7431-wisnode-bridge-serial-modbus-rs485-converter.md)
 * [RAK7432 WisNode Bridge Analog — 4–20 mA wiring, calibration and LoRaWAN decoder](rak-rak7432-wisnode-bridge-to-lorawan.md)
+* [RAK7434 WisNode Bridge Analog — 0–5 V wiring, AT commands, calibration and payload decoding](rak-rak7434-wisnode-bridge-to-lorawan.md)
+* [RAK7590 Field Tester Pad — LoRaWAN coverage survey, GPS heatmaps, reports and firmware](rak-rak7590-lorawan-field-tester-tablet.md)
+* [RAK9155 Battery Plus — LiFePO4 battery, solar panel wiring, winter sizing and gateway monitoring](rak-rak9155-battery-plus-solar-kit-for-lorawan-gateways.md)
 
-##### Product range
+**Product range**
 
 * WisBlock core, base, sensor, and I/O modules
 * WisDuo LoRa and LoRaWAN modules and evaluation boards
 * WisGate gateways and WisMesh Meshtastic devices
 
-##### Product families and examples
+**Product families and examples**
 
 | Product                      | Typical use                                       | Links                                                                                      |
 | ---------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -51,13 +54,13 @@ Use these individual model references for specifications, official illustrations
 | RAK3172 breakout board       | Evaluating the RAK3172 wireless platform          | [OpenELAB product](https://openelab.io/products/rakwireless-rak3172-breakout-board-868mhz) |
 | RAK19001 dual-I/O base       | Larger modular WisBlock sensor and I/O projects   | [OpenELAB product](https://openelab.io/products/rakwireless-wisblock-dual-io-base-1)       |
 
-##### Popular applications
+**Popular applications**
 
 * Build low-power environmental and agricultural sensor nodes.
 * Prototype LoRaWAN devices and connect them through gateways.
 * Deploy off-grid messaging, tracking, and mesh-network experiments.
 
-##### Manufacturer resources
+**Manufacturer resources**
 
 * [RAKwireless product ecosystem](https://store.rakwireless.com/)
 
