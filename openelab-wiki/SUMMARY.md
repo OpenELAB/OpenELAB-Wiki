@@ -570,6 +570,7 @@
   * [NVIDIA Jetson AGX Orin 64GB Developer Kit Engineering Guide](aiot/nvidia/nvidia-jetson-agx-orin-64gb-development-guide.md)
 * [RAKwireless](aiot/rakwireless/README.md)
   * [RAK10724 battery-powered WisMesh booster kit: power and Meshtastic setup](aiot/rakwireless/rak10724-battery-powered.md)
+  * [RAKwireless Official Documentation Map](aiot/rakwireless/rakwireless-official-documentation-map.md)
 * [EBYTE](aiot/ebyte.md)
 * [GigaDevice](aiot/gigadevice.md)
 * [Quectel](aiot/quectel.md)
