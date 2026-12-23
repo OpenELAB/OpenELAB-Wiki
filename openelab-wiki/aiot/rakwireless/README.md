@@ -38,6 +38,9 @@ Use these individual model references for specifications, official illustrations
 * [RAK7434 WisNode Bridge Analog — 0–5 V wiring, AT commands, calibration and payload decoding](rak-rak7434-wisnode-bridge-to-lorawan.md)
 * [RAK7590 Field Tester Pad — LoRaWAN coverage survey, GPS heatmaps, reports and firmware](rak-rak7590-lorawan-field-tester-tablet.md)
 * [RAK9155 Battery Plus — LiFePO4 battery, solar panel wiring, winter sizing and gateway monitoring](rak-rak9155-battery-plus-solar-kit-for-lorawan-gateways.md)
+* [RAK10700 GNSS tracker — solar/battery, LoRaWAN provisioning, AT commands, firmware and payload decoder](rak-rak10700-lorawan-outdoor-tracker-with-solar-panel.md)
+* [RAK13010 SDI-12 — 12 V sensor wiring, jumper selection, Arduino library and measurement examples](rak-rak13010-sdi-12-wisblock-interface.md)
+* [RAK19011 dual IO base — all connector pinouts, power-module selection, assembly and bus diagnostics](rak-rak19011-wisblock-base-dual-io-base-board-with-power-slot.md)
 
 **Product range**
 
