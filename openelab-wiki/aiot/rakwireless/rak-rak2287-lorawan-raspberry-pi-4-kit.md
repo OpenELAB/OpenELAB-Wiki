@@ -1,62 +1,46 @@
 ---
-description: >-
-  OpenELAB engineering guide for RAK2287 LoRaWAN Raspberry Pi 4 Kit, with
-  official RAKwireless documentation, model-specific setup, verification steps,
-  troubleshooting and integration notes.
 keywords:
-  - RAK2287 LoRaWAN Raspberry Pi 4 Kit
-  - RAKwireless RAK2287 LoRaWAN Raspberry Pi 4 Kit setup
-  - RAK2287 LoRaWAN Raspberry Pi 4 Kit datasheet
-  - RAK2287 LoRaWAN Raspberry Pi 4 Kit LoRaWAN
+  - RAK2287 WisLink LPWAN Concentrator Raspberry Pi 4 Kit
+  - RAKwireless setup
+  - LoRaWAN
+description: >-
+  Complete OpenELAB engineering guide for RAK2287 WisLink LPWAN Concentrator
+  Raspberry Pi 4 Kit, based on official RAKwireless documentation with setup,
+  examples, verification, troubleshooting and sourc
 ---
 
-# RAKwireless RAK2287 LoRaWAN Raspberry Pi 4 Kit
+# RAK2287 WisLink LPWAN Concentrator Raspberry Pi 4 Kit Engineering Guide
 
 {% hint style="info" %}
-**Exact model:** RAK2287 LoRaWAN Raspberry Pi 4 Kit
-
-This page is an OpenELAB engineering guide for RAK2287 LoRaWAN Raspberry Pi 4 Kit. It consolidates the official RAKwireless product and documentation sources below with model-specific commissioning checks. Confirm the exact regional, frequency, channel, antenna and hardware revision before wiring or deploying.
+This page is model-specific. Match the exact hardware suffix, regional band, firmware lane and accessory option before following a procedure.
 {% endhint %}
 
 ## Official sources
 
-* [RAKwireless product page](https://store.rakwireless.com/products/wislink-concentrator-module-sx1302-rak2287-lorawan)
-* [RAKwireless official documentation](https://docs.rakwireless.com/product-categories/wislink/rak2287/)
+* [RAKwireless product documentation](https://docs.rakwireless.com/product-categories/wislink/rak2287/installation-guide/)
 * [RAKwireless documentation center](https://docs.rakwireless.com/)
 
-## Scope and intended use
+## What the kit contains
 
-This guide focuses on hardware identification, installation, configuration and integration. It is written for engineers who need a reproducible first result and clear boundaries between the exact model, related family products and optional accessories.
+The official installation guide identifies the RAK2287 concentrator, Raspberry Pi 3/4 host, RAK2287 Pi HAT, LoRa and GPS antennas, SD card/card reader and firmware tools. The module is based on Semtech SX1302 and uses a mini-PCIe form factor with SPI and integrated ZOE-M8Q GPS.
 
-## Before you start
+## Image installation
 
-Record the model label, hardware revision, regional band, firmware version, power supply, antenna and any connected host or gateway. Keep the official datasheet and quick-start page beside the workbench. Do not substitute another RAK model's pinout, firmware, power input or LoRaWAN region.
+1. Download the current RAK2287 firmware from the official documentation page.
+2. Insert the SD card into the computer.
+3. Use Balena Etcher or the current RAKwireless image tool to write the image.
+4. Boot the Raspberry Pi with the RAK2287 HAT installed and both LoRa and GPS antennas connected.
+5. Confirm that the concentrator is detected and that the gateway service starts.
+6. Configure the regional channel plan and packet-forwarder credentials.
 
-## Commissioning workflow
+## First gateway check
 
-1. Inspect the official documentation and confirm the exact model option.
-2. Assemble with power removed. Verify connector orientation, polarity, antenna connection and enclosure requirements.
-3. Apply the documented power source and check the first status indicator or serial/USB enumeration.
-4. Configure only the interfaces listed for this model. Save a backup of settings before changing firmware or radio parameters.
-5. Perform one low-risk functional test, such as sensor readback, gateway status, serial loopback, button event, network join or packet-forwarder health.
-6. Record the result with firmware, region, timestamps and configuration files.
+Inspect service logs, GPS lock and concentrator detection before registering the gateway with a network server. A Raspberry Pi boot does not prove that the SX1302 concentrator is communicating over SPI.
 
-## Integration notes
+## Safety and recovery
 
-For LoRaWAN, match region, sub-band, spreading-factor policy, join method, DevEUI/AppEUI/AppKey or the selected ABP parameters. For gateways, confirm channel plan, packet-forwarder mode, backhaul and antenna system. For WisBlock modules, confirm the base board, slot and library version. For bridges, preserve serial baud, parity, termination and payload encoding. For power accessories, verify voltage, current, charging and protection behavior before connecting the load.
+Never transmit with the RF port open. Keep a known-good SD-card image and record the gateway EUI, region and firmware version before upgrades.
 
-## Troubleshooting
+## Validation and support
 
-* **No power or status LED** — verify polarity, supply rating, switch position and any battery/UPS protection state.
-* **No network join or packets** — verify regional band, antenna, gateway channel plan, keys and firmware.
-* **Unexpected payload** — confirm the exact decoder, byte order, scaling and firmware version.
-* **Serial or sensor data missing** — check bus selection, voltage, baud/parity, pull-ups, termination and connector orientation.
-* **Range is poor** — inspect antenna frequency, connector gender, cable loss, mounting and legal EIRP.
-* **Firmware update fails** — use the exact model procedure, stable power and a documented recovery path.
-
-## Related OpenELAB coverage
-
-* [RAKwireless manufacturer hub](./)
-* [RAKwireless product documentation map](/broken/pages/4WIhDtGM3XKUgz30hwTk)
-
-**Validation status:** Official product and documentation links were taken from the supplied OpenELAB comparison workbook and reviewed on 23 December 2026. Hardware operation and firmware flashing were not performed in this authoring session.
+Record model, revision, region, firmware, power source, antenna and the first error log when requesting support. Commands and examples were source-reviewed. Physical hardware testing was not performed in this editorial pass.

@@ -1,62 +1,45 @@
 ---
-description: >-
-  OpenELAB engineering guide for RAK7268CV2 LoRaWAN WisGate Edge Lite 2 Indoor
-  Gateway, with official RAKwireless documentation, model-specific setup,
-  verification steps, troubleshooting and integration
 keywords:
-  - RAK7268CV2 LoRaWAN WisGate Edge Lite 2 Indoor Gateway
-  - RAKwireless RAK7268CV2 LoRaWAN WisGate Edge Lite 2 Indoor Gateway setup
-  - RAK7268CV2 LoRaWAN WisGate Edge Lite 2 Indoor Gateway datasheet
-  - RAK7268CV2 LoRaWAN WisGate Edge Lite 2 Indoor Gateway LoRaWAN
+  - RAK7268CV2 WisGate Edge Lite 2 Indoor LoRaWAN Gateway
+  - RAKwireless setup
+  - LoRaWAN
+description: >-
+  Complete OpenELAB engineering guide for RAK7268CV2 WisGate Edge Lite 2 Indoor
+  LoRaWAN Gateway, based on official RAKwireless documentation with setup,
+  examples, verification, troubleshooting and sourc
 ---
 
-# RAKwireless RAK7268CV2 LoRaWAN WisGate Edge Lite 2 Indoor Gateway
+# RAK7268CV2 WisGate Edge Lite 2 Indoor LoRaWAN Gateway Engineering Guide
 
 {% hint style="info" %}
-**Exact model:** RAK7268CV2 LoRaWAN WisGate Edge Lite 2 Indoor Gateway
-
-This page is an OpenELAB engineering guide for RAK7268CV2 LoRaWAN WisGate Edge Lite 2 Indoor Gateway. It consolidates the official RAKwireless product and documentation sources below with model-specific commissioning checks. Confirm the exact regional, frequency, channel, antenna and hardware revision before wiring or deploying.
+This page is model-specific. Match the exact hardware suffix, regional band, firmware lane and accessory option before following a procedure.
 {% endhint %}
 
 ## Official sources
 
-* [RAKwireless product page](https://store.rakwireless.com/products/rak7268-8-channel-indoor-lorawan-gateway)
-* [RAKwireless official documentation](https://docs.rakwireless.com/product-categories/wisgate/rak7268/)
+* [RAKwireless product documentation](https://docs.rakwireless.com/product-categories/wisgate/rak7268/quickstart/)
 * [RAKwireless documentation center](https://docs.rakwireless.com/)
 
-## Scope and intended use
+## Required hardware
 
-This guide focuses on gateway commissioning, regional band selection, channel count, network backhaul and packet-forwarder diagnostics. It is written for engineers who need a reproducible first result and clear boundaries between the exact model, related family products and optional accessories.
+Prepare the gateway, Ethernet cable and a Windows, macOS or Linux computer. Cellular variants require power-off before inserting or removing the SIM card.
 
-## Before you start
+## Safe first boot
 
-Record the model label, hardware revision, regional band, firmware version, power supply, antenna and any connected host or gateway. Keep the official datasheet and quick-start page beside the workbench. Do not substitute another RAK model's pinout, firmware, power input or LoRaWAN region.
+1. Attach the LoRa antenna to the RP-SMA connector before powering the gateway.
+2. Use the supplied 12 V adapter or a supported PoE injector.
+3. Connect Ethernet and wait for the boot/status LED.
+4. Open the gateway's management interface using the address shown by the network or AP mode.
+5. Set the region, administrator credentials, network backhaul and packet-forwarder settings.
+6. Confirm gateway status, time synchronization and concentrator health.
+7. Register the gateway EUI with the selected LoRaWAN network server.
 
-## Commissioning workflow
+Never power the gateway with the LoRa antenna port open. The official quick start documents LED states, AP mode, factory reset and network-search indicators.
 
-1. Inspect the official documentation and confirm the exact model option.
-2. Assemble with power removed. Verify connector orientation, polarity, antenna connection and enclosure requirements.
-3. Apply the documented power source and check the first status indicator or serial/USB enumeration.
-4. Configure only the interfaces listed for this model. Save a backup of settings before changing firmware or radio parameters.
-5. Perform one low-risk functional test, such as sensor readback, gateway status, serial loopback, button event, network join or packet-forwarder health.
-6. Record the result with firmware, region, timestamps and configuration files.
+## Recovery
 
-## Integration notes
+A long press of the documented reset control restores factory settings. Save the configuration before changing firmware. Verify the regional channel plan after recovery because a factory reset can remove customized settings.
 
-For LoRaWAN, match region, sub-band, spreading-factor policy, join method, DevEUI/AppEUI/AppKey or the selected ABP parameters. For gateways, confirm channel plan, packet-forwarder mode, backhaul and antenna system. For WisBlock modules, confirm the base board, slot and library version. For bridges, preserve serial baud, parity, termination and payload encoding. For power accessories, verify voltage, current, charging and protection behavior before connecting the load.
+## Validation and support
 
-## Troubleshooting
-
-* **No power or status LED** — verify polarity, supply rating, switch position and any battery/UPS protection state.
-* **No network join or packets** — verify regional band, antenna, gateway channel plan, keys and firmware.
-* **Unexpected payload** — confirm the exact decoder, byte order, scaling and firmware version.
-* **Serial or sensor data missing** — check bus selection, voltage, baud/parity, pull-ups, termination and connector orientation.
-* **Range is poor** — inspect antenna frequency, connector gender, cable loss, mounting and legal EIRP.
-* **Firmware update fails** — use the exact model procedure, stable power and a documented recovery path.
-
-## Related OpenELAB coverage
-
-* [RAKwireless manufacturer hub](./)
-* [RAKwireless product documentation map](/broken/pages/4WIhDtGM3XKUgz30hwTk)
-
-**Validation status:** Official product and documentation links were taken from the supplied OpenELAB comparison workbook and reviewed on 23 December 2026. Hardware operation and firmware flashing were not performed in this authoring session.
+Record model, revision, region, firmware, power source, antenna and the first error log when requesting support. Commands and examples were source-reviewed. Physical hardware testing was not performed in this editorial pass.

@@ -1,62 +1,49 @@
 ---
-description: >-
-  OpenELAB engineering guide for RAK4631 WisBlock LPWAN Module Arduino, with
-  official RAKwireless documentation, model-specific setup, verification steps,
-  troubleshooting and integration notes.
 keywords:
   - RAK4631 WisBlock LPWAN Module Arduino
-  - RAKwireless RAK4631 WisBlock LPWAN Module Arduino setup
-  - RAK4631 WisBlock LPWAN Module Arduino datasheet
-  - RAK4631 WisBlock LPWAN Module Arduino LoRaWAN
+  - RAKwireless setup
+  - LoRaWAN
+description: >-
+  Complete OpenELAB engineering guide for RAK4631 WisBlock LPWAN Module Arduino,
+  based on official RAKwireless documentation with setup, examples,
+  verification, troubleshooting and source links.
 ---
 
-# RAKwireless RAK4631 WisBlock LPWAN Module Arduino
+# RAK4631 WisBlock LPWAN Module Arduino Engineering Guide
 
 {% hint style="info" %}
-**Exact model:** RAK4631 WisBlock LPWAN Module Arduino
-
-This page is an OpenELAB engineering guide for RAK4631 WisBlock LPWAN Module Arduino. It consolidates the official RAKwireless product and documentation sources below with model-specific commissioning checks. Confirm the exact regional, frequency, channel, antenna and hardware revision before wiring or deploying.
+This page is model-specific. Match the exact hardware suffix, regional band, firmware lane and accessory option before following a procedure.
 {% endhint %}
 
 ## Official sources
 
-* [RAKwireless product page](https://store.rakwireless.com/products/rak4631-lpwan-node)
-* [RAKwireless official documentation](https://docs.rakwireless.com/product-categories/wisblock/rak4631/)
+* [RAKwireless product documentation](https://docs.rakwireless.com/product-categories/wisblock/rak4631/quickstart/)
 * [RAKwireless documentation center](https://docs.rakwireless.com/)
 
-## Scope and intended use
+## Hardware and firmware boundary
 
-This guide focuses on WisBlock assembly, power domains, slot compatibility, firmware and first sensor data. It is written for engineers who need a reproducible first result and clear boundaries between the exact model, related family products and optional accessories.
+RAK4631 combines an nRF52840 MCU and Semtech SX1262 LoRa transceiver. It supports LoRaWAN and LoRa point-to-point communication. RAK4631 and RAK4631-R share hardware but use different firmware lanes. This page targets the Arduino BSP, not RUI3 firmware.
 
-## Before you start
+## Arduino first program
 
-Record the model label, hardware revision, regional band, firmware version, power supply, antenna and any connected host or gateway. Keep the official datasheet and quick-start page beside the workbench. Do not substitute another RAK model's pinout, firmware, power input or LoRaWAN region.
+1. Assemble the RAK4631 on a compatible WisBlock Base.
+2. Install Arduino IDE from Arduino's official installer.
+3. Install the RAKwireless Arduino BSP.
+4. Select the **WisBlock Core RAK4631** board and the correct serial port.
+5. Open a RAK4631 example from the WisBlock examples repository.
+6. Compile and upload over USB.
+7. Open Serial Monitor and verify boot output before configuring LoRaWAN keys.
 
-## Commissioning workflow
+PlatformIO is also supported. Install the PlatformIO BSP and add the libraries required by the selected example.
 
-1. Inspect the official documentation and confirm the exact model option.
-2. Assemble with power removed. Verify connector orientation, polarity, antenna connection and enclosure requirements.
-3. Apply the documented power source and check the first status indicator or serial/USB enumeration.
-4. Configure only the interfaces listed for this model. Save a backup of settings before changing firmware or radio parameters.
-5. Perform one low-risk functional test, such as sensor readback, gateway status, serial loopback, button event, network join or packet-forwarder health.
-6. Record the result with firmware, region, timestamps and configuration files.
+## LoRaWAN commissioning
 
-## Integration notes
+Select the regional band, configure OTAA credentials, join a known network and verify an uplink before adding sensors. Keep the region and radio settings in source control. Do not use ordinary RAK4631 LoRa examples with RAK4631-R RUI3 firmware without converting the firmware lane.
 
-For LoRaWAN, match region, sub-band, spreading-factor policy, join method, DevEUI/AppEUI/AppKey or the selected ABP parameters. For gateways, confirm channel plan, packet-forwarder mode, backhaul and antenna system. For WisBlock modules, confirm the base board, slot and library version. For bridges, preserve serial baud, parity, termination and payload encoding. For power accessories, verify voltage, current, charging and protection behavior before connecting the load.
+## Low-power check
 
-## Troubleshooting
+Measure sleep current only after disabling debug output and confirming the board's power path. A current value from a datasheet is not a measurement of a complete WisBlock assembly.
 
-* **No power or status LED** — verify polarity, supply rating, switch position and any battery/UPS protection state.
-* **No network join or packets** — verify regional band, antenna, gateway channel plan, keys and firmware.
-* **Unexpected payload** — confirm the exact decoder, byte order, scaling and firmware version.
-* **Serial or sensor data missing** — check bus selection, voltage, baud/parity, pull-ups, termination and connector orientation.
-* **Range is poor** — inspect antenna frequency, connector gender, cable loss, mounting and legal EIRP.
-* **Firmware update fails** — use the exact model procedure, stable power and a documented recovery path.
+## Validation and support
 
-## Related OpenELAB coverage
-
-* [RAKwireless manufacturer hub](./)
-* [RAKwireless product documentation map](/broken/pages/4WIhDtGM3XKUgz30hwTk)
-
-**Validation status:** Official product and documentation links were taken from the supplied OpenELAB comparison workbook and reviewed on 23 December 2026. Hardware operation and firmware flashing were not performed in this authoring session.
+Record model, revision, region, firmware, power source, antenna and the first error log when requesting support. Commands and examples were source-reviewed. Physical hardware testing was not performed in this editorial pass.
