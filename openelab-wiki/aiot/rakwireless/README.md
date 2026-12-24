@@ -41,6 +41,9 @@ Use these individual model references for specifications, official illustrations
 * [RAK10700 GNSS tracker — solar/battery, LoRaWAN provisioning, AT commands, firmware and payload decoder](rak-rak10700-lorawan-outdoor-tracker-with-solar-panel.md)
 * [RAK13010 SDI-12 — 12 V sensor wiring, jumper selection, Arduino library and measurement examples](rak-rak13010-sdi-12-wisblock-interface.md)
 * [RAK19011 dual IO base — all connector pinouts, power-module selection, assembly and bus diagnostics](rak-rak19011-wisblock-base-dual-io-base-board-with-power-slot.md)
+* [RAK19014 Battery USB Power Slot — battery polarity, 40-pin pinout, Core programming, CAD and low-power design](rak-rak19014-wisblock-usb-battery-power-module.md)
+* [RAK2470 / 215030 WisNode Bridge Serial Prime — outdoor Modbus polling, IO.Box, three LNS integrations, remote commands and firmware](rak-rak215030-outdoor-rs485-modbus-to-lorawan-converter.md)
+* [RAK 910311 80 W Solar Panel Kit — official bracket drawings, Battery Plus wiring, energy sizing and winter operation](rak-rak910311-solar-panel-for-battery-plus-with-mounting-kit.md)
 
 **Product range**
 
