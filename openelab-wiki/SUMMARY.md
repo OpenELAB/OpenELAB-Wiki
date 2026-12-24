@@ -571,7 +571,7 @@
 * [RAKwireless](aiot/rakwireless/README.md)
   * [RAK10724 battery-powered WisMesh booster kit: power and Meshtastic setup](aiot/rakwireless/rak10724-battery-powered.md)
   * [RAKwireless 3 dBi Fiberglass-Antenna 860-930 MHz N-Male](aiot/rakwireless/rak-3-dbi-fiberglass-antenna-860-930-mhz-n-male.md)
-  * [RAK2270 LoRaWAN Sticker Tracker Engineering Guide](aiot/rakwireless/rak-rak2270-lorawan-sticker-tracker.md)
+  * [RAK2270 LoRaWAN Sticker Tracker: Variants, Trackpac Setup, AT Commands and Payload](aiot/rakwireless/rak-rak2270-lorawan-sticker-tracker.md)
   * [RAK2287 WisLink LPWAN Concentrator Raspberry Pi 4 Kit Engineering Guide](aiot/rakwireless/rak-rak2287-lorawan-raspberry-pi-4-kit.md)
   * [RAKwireless RAK2461 WisNode Bridge IO Lite](aiot/rakwireless/rak-rak2461-wisnode-bridge-io-lite.md)
   * [RAK4631 WisBlock Arduino LPWAN Module: Pinout, LoRaWAN and Meshtastic](aiot/rakwireless/rak-rak4631-wisblock-lpwan-module-arduino.md)
