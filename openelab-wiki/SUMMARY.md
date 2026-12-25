@@ -649,6 +649,14 @@
   * [Dragino WQS-LB and WQS-LS LoRaWAN Water Quality Transmitter: Probes, Payloads and Setup](aiot/dragino/dragino-wqs-lb-water-quality-transmitter.md)
   * [Dragino WSC2-L and WSC2-Compact-LS LoRaWAN Weather Station Transmitters: FPort 2 Decode and Setup](aiot/dragino/dragino-wsc2-weather-station-transmitter.md)
   * [Dragino SW3L-LB and SW3L-LS LoRaWAN Flow Sensors: Pulse Count, Payload and Setup](aiot/dragino/dragino-sw3l-flow-sensor.md)
+  * [Dragino WL03A-LB and WL03A-LS LoRaWAN Rope-Type Water Leak Controllers: Cable, Payload and Setup](aiot/dragino/dragino-wl03a-lb-ls-rope-water-leak-controller.md)
+  * [Dragino LWL04 LoRaWAN Water Leak Sensor: CR123A Battery, Payload, AT Commands and Setup](aiot/dragino/dragino-lwl04-water-leak-sensor.md)
+  * [Dragino CPL03-LB and CPL03-LS LoRaWAN Pulse and Dry-Contact Sensors: Counts, Ports and Setup](aiot/dragino/dragino-cpl03-pulse-dry-contact-sensor.md)
+  * [Dragino DS03A-LB and DS03A-LS LoRaWAN Door Sensors: Probe Gap, Payload, AT Commands and Setup](aiot/dragino/dragino-ds03a-door-sensor.md)
+  * [Dragino CS01-LB LoRaWAN 4-Channel Current Converter: CT Clamps, Payload, AT Commands and Setup](aiot/dragino/dragino-cs01-current-sensor-converter.md)
+  * [Dragino TS01-LB and TS01-LS LoRaWAN Tilting Sensors: Pitch, Roll, Payload, AT Commands and Setup](aiot/dragino/dragino-ts01-tilting-sensor.md)
+  * [Dragino LA66 LoRaWAN Module, Shield and USB Adapter: AT Commands, Payload, Firmware and Setup](aiot/dragino/dragino-la66-lorawan-module-shield-usb-adapter.md)
+  * [Dragino SDI-12-LB and SDI-12-LS SDI-12 to LoRaWAN Converters: Payload, Commands and Setup](aiot/dragino/dragino-sdi-12-lb-ls-sdi-12-to-lorawan-converter.md)
 
 ## Robotics
 
