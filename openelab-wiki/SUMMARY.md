@@ -633,6 +633,14 @@
   * [Dragino MS48-LR LoRaWAN-to-Modbus Gateway: Specs, RS485, Registers and Downlinks](aiot/dragino/dragino-ms48-lr-lorawan-modbus-gateway.md)
   * [Dragino PG1302 SX1302 Concentrator: Raspberry Pi Setup, Semtech UDP and Basic Station](aiot/dragino/dragino-pg1302-lorawan-concentrator.md)
   * [Dragino LoRaWAN IoT Kit v3: Contents, TTN and Node-RED Examples, LA66 P2P and Troubleshooting](aiot/dragino/dragino-lorawan-iot-kit-v3.md)
+  * [Dragino LHT65N / LHT65S LoRaWAN Temperature and Humidity Sensor: Specs, Probes and Setup](aiot/dragino/dragino-lht65n-lht65s-temperature-humidity-sensor.md)
+  * [Dragino S31 / S31B-LB/LS LoRaWAN Temperature and Humidity Sensor: Specs, Payload and Setup](aiot/dragino/dragino-s31-s31b-temperature-humidity-sensor.md)
+  * [Dragino D20 / D20S / D22 / D23-LB/LS LoRaWAN Temperature Sensor: Specs, Payload and Setup](aiot/dragino/dragino-d20-d22-d23-temperature-sensor.md)
+  * [Dragino SE01-LB/LS LoRaWAN Soil Moisture, Temperature and EC Sensor: Specs, Payload and Setup](aiot/dragino/dragino-se01-soil-moisture-ec-sensor.md)
+  * [Dragino SN50v3-LB/LS LoRaWAN Sensor Node: 12 Working Modes, Payload Decoding and AT Commands](aiot/dragino/dragino-sn50v3-generic-sensor-node.md)
+  * [Dragino LTC1/LTC2-LB/LS PT100 LoRaWAN Temperature Transmitter: FPorts, Datalog and AT Commands](aiot/dragino/dragino-ltc1-ltc2-pt100-transmitter.md)
+  * [Dragino SPH01-LB/LS LoRaWAN Soil pH Sensor: FPort 2 Payload, pH Calibration and Datalog](aiot/dragino/dragino-sph01-soil-ph-sensor.md)
+  * [Dragino AQS01-L LoRaWAN Indoor CO₂ Sensor: Payload, Calibration, Datalog and Alarms](aiot/dragino/dragino-aqs01-co2-sensor.md)
 
 ## Robotics
 
