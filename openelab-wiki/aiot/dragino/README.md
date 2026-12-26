@@ -1,8 +1,8 @@
 ---
 description: >-
-  Dragino LoRaWAN documentation for OpenELAB: gateways, concentrators and kits
-  plus end-node and industrial sensor guides for LHT65N/LHT65S, S31/S31B,
-  D20/D22/D23, SE01, SN50v3, LTC1/LTC2, SPH01, AQS01-
+  Dragino LoRaWAN documentation for OpenELAB: gateway, sensor, controller,
+  BLE-bridge and accessory guides with official specifications, payload
+  decoders, wiring, AT commands, troubleshooting and downlo
 ---
 
 # Dragino
@@ -125,6 +125,24 @@ The three remaining Dragino products: the LTS5 touch-screen HMI, the LA66s LoRaW
 | [Dragino LTS5 LoRa HMI touch screen: ESP32-S3, LA66, SquareLine, P2P and LoRaWAN Class C](dragino-lts5-lora-hmi-touch-screen.md) | `LTS5`; 5-inch 800×480 IPS capacitive HMI; ESP32 + LA66; 5 V DC, IP52, −20…+70 °C; SquareLine/LVGL 8.3.11; P2P panels and LoRaWAN Class C downlinks                                 |
 | [Dragino LA66s LoRaWAN module: pinout, power, band codes and AT integration](dragino-la66s-lorawan-module.md)                    | `LA66s-AS923`, `LA66s-AU915`, `LA66s-EU433`, `LA66s-EU868`, `LA66s-KR920`, `LA66s-US915`, `LA66s-IN865`, `LA66s-CN470`; 1.8–3.7 V; +22 dBm; −148 dBm; 32-bit 48 MHz MCU; 62-pad SMD |
 | [Dragino M.2 to USB adapter: NB-ST and LoRa-ST debugging, RUN/ISP modes and CP2102 driver](dragino-m2-usb-adapter.md)            | `M2-USB`; USB-A to Key-E M.2 socket for NB-ST/LoRa-ST modules; RUN/ISP switch; UART test pads; CP2102 bridge (page text says CP1202)                                                |
+| **Batch 9 BLE, air-quality, soil, vibration, control, door, node, I/O, button, people-count and UVC guides**                     |                                                                                                                                                                                     |
+
+The twelve remaining workbook families: check the band and bundle before ordering — GroPoint Air excludes its probe, IVS-LN and LC04 use 12–28 V DC, PF52 uses 5 V DC, and LSN50v2 has band, gland and battery suffixes. AI01/AI91 are excluded because no official manual could be located.
+
+| Product guide                                                                                                   | Models / order codes                                                                                   |
+| --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [Dragino BH01-LB/LS BLE to LoRaWAN hub: scanning, filters and FPort 2](dragino-bh01-ble-to-lorawan.md)          | `BH01-LB` (8500 mAh) or `BH01-LS` (solar); BLE 5.1 tag scanner; tags ordered separately                |
+| [Dragino CO2-LE indoor CO₂ sensor: NDIR, e-ink and datalog](dragino-co2-le-indoor-co2.md)                       | `CO2-LE`; Sunrise NDIR 400–10,000 ppm, temperature, humidity, pressure; two ER18505 cells; Class A     |
+| [Dragino DMT01 wireless meat thermometer: BLE probe, relay box and payloads](dragino-dmt01-meat-thermometer.md) | `DMT01` base plus `K10-BTS-P` probe; food −30…110 °C, ambient 0…380 °C; BLE and LoRaWAN                |
+| [Dragino GroPoint Air-M soil converter: Profile wiring, FPort 2 and downlinks](dragino-gropoint-air.md)         | `GroPoint Air-M`; RS485/M12 converter for `GroPoint Profile` GPLP-2…8 probes; probe ordered separately |
+| [Dragino IVS-LN industrial vibration sensor: ISO 20816-1 zones and alarms](dragino-ivs-ln-vibration.md)         | `IVS-LN`; 12 V DC plus 1000 mAh backup cell; M5 or magnetic mount; FPort 2 data, FPort 10 alarms       |
+| [Dragino LC04 four-channel low-voltage control cable: wiring and timed outputs](dragino-lc04-control-cable.md)  | `LC04`; 8–28 V DC, Class C; four control channels, FPort 2 flags and `0xB0`/`0xB1` downlinks           |
+| [Dragino LDS02 LoRaWAN door sensor: FPort 10 counts and downlinks](dragino-lds02-door-sensor.md)                | `LDS02-XXX`; magnetic contact, 2 × AAA LR03, `LDWS v2.4`; FPort 10 status and FPort 7 EDC              |
+| [Dragino LSN50v2 sensor node: nine modes, FPort 2 decoding and AT commands](dragino-lsn50v2-sensor-node.md)     | `LSN50v2-XX-YY-ZZ`; band, M12/M16/M20 gland and 4000/8500 mAh suffixes; external sensor not included   |
+| [Dragino LT-22222-L LoRaWAN I/O controller: modes, wiring and downlinks](dragino-lt-22222-l-io-controller.md)   | `LT-22222-L`; 7–24 V DC DIN-rail controller: 2 DI, 2 NPN outputs, 2 relays and voltage/current inputs  |
+| [Dragino PB05-L five-button LoRaWAN push button: payloads, datalog and feedback](dragino-pb05-l-push-button.md) | `PB05-L`; five keys, speaker and tri-colour LED; 2 × AA LR6; FPort 2/3/5; LoRaWAN 1.0.3 Class A        |
+| [Dragino PF52 LoRaWAN AI people counter: counts, mounting height and downlinks](dragino-pf52-people-flow.md)    | `PF52`; 5 V DC, 640×480 camera, 110° view, edge IN/OUT counting with no image uplink; IP52             |
+| [Dragino UV254-LB LoRaWAN UVC sensor: FPort 2 decoding and interrupt mode](dragino-uv254-lb-uv-sensor.md)       | `UV254-LB`; 254 nm ±5 nm probe, 0–5 mW/cm², 8500 mAh Li-SOCl₂; BLE 5.1 and LoRaWAN Class A             |
 
 **Detailed engineering guides**
 
@@ -189,6 +207,18 @@ Use these individual model references for specifications, official illustrations
 * [Dragino LTS5 LoRa HMI Touch Screen: ESP32-S3, LA66, SquareLine, P2P and LoRaWAN Class C](dragino-lts5-lora-hmi-touch-screen.md)
 * [Dragino LA66s LoRaWAN Module: Pinout, Power, Band Codes, AT Integration and Firmware](dragino-la66s-lorawan-module.md)
 * [Dragino M.2 to USB Adapter: NB-ST and LoRa-ST Debugging, RUN/ISP Modes, CP2102 Driver and Schematic](dragino-m2-usb-adapter.md)
+* [Dragino BH01-LB/LS BLE to LoRaWAN Hub: BLE Tag Scanning, AT+MODEL Filters and FPort 2 Decode](dragino-bh01-ble-to-lorawan.md)
+* [Dragino CO2-LE Indoor CO₂ Sensor: NDIR CO₂, FPort 2 Decode, Calibration, Datalog and E-Ink Display](dragino-co2-le-indoor-co2.md)
+* [Dragino DMT01 Wireless Meat Thermometer: BLE Probe, Relay Box, FPort 2/3/5/6 Payloads and Downlinks](dragino-dmt01-meat-thermometer.md)
+* [Dragino GroPoint Air-M Soil Converter: GroPoint Profile Wiring, FPort 2 Payload and Downlinks](dragino-gropoint-air.md)
+* [Dragino IVS-LN Industrial Vibration Sensor: Wiring, FPort 2 Payload, Alarms and ISO 20816-1](dragino-ivs-ln-vibration.md)
+* [Dragino LC04 LoRaWAN 4-Channel Low-Voltage Control Cable: Wiring, Downlinks and Timed Outputs](dragino-lc04-control-cable.md)
+* [Dragino LDS02 LoRaWAN Door Sensor: FPort 10 Payload, Open-Count Decoding and Downlinks](dragino-lds02-door-sensor.md)
+* [Dragino LSN50v2 LoRaWAN Sensor Node: Working Modes, FPort 2 Payload Decoding and AT Commands](dragino-lsn50v2-sensor-node.md)
+* [Dragino LT-22222-L LoRaWAN I/O Controller: Payload Modes, Downlinks, Wiring and AT Commands](dragino-lt-22222-l-io-controller.md)
+* [Dragino PB05-L LoRaWAN Push Button: Five Buttons, Buzzer Feedback, FPort 2/3/5 and Downlink Commands](dragino-pb05-l-push-button.md)
+* [Dragino PF52 LoRaWAN AI People Counter: FPort 2 Counts, Installation Height and Downlink Commands](dragino-pf52-people-flow.md)
+* [Dragino UV254-LB LoRaWAN UVC Radiation Sensor: FPort 2 Decoding, Interrupt Mode and AT Commands](dragino-uv254-lb-uv-sensor.md)
 
 **Product families**
 
@@ -248,6 +278,18 @@ Use these individual model references for specifications, official illustrations
 | LoRa HMI touch screen (LTS5)                                    | 5-inch 800×480 capacitive HMI pairing an ESP32 with an LA66 radio for P2P panels and LoRaWAN Class C downlinks                                        | [LTS5](dragino-lts5-lora-hmi-touch-screen.md)                                                                                                                              |
 | LoRaWAN module (LA66s)                                          | 62-pad SMD LoRaWAN module in eight band codes with AT-command integration and FCC dimension, pinout and land-pattern figures                          | [LA66s](dragino-la66s-lorawan-module.md)                                                                                                                                   |
 | M.2 to USB debug adapter (M2-USB)                               | USB-A bench board for removing, debugging and updating NB-ST and LoRa-ST modules with a RUN/ISP switch and CP2102 UART                                | [M2-USB](dragino-m2-usb-adapter.md)                                                                                                                                        |
+| BLE-to-LoRaWAN scanner (BH01-LB/LS)                             | Scans BLE 5.1 tags and forwards filtered records; tags ordered separately                                                                             | [BH01](dragino-bh01-ble-to-lorawan.md)                                                                                                                                     |
+| Indoor CO₂ air quality (CO2-LE)                                 | NDIR CO₂, temperature, humidity and pressure with an e-ink display and datalog                                                                        | [CO2-LE](dragino-co2-le-indoor-co2.md)                                                                                                                                     |
+| Wireless meat thermometer (DMT01)                               | BLE food probe and charging base that relays food and ambient temperatures over LoRaWAN                                                               | [DMT01](dragino-dmt01-meat-thermometer.md)                                                                                                                                 |
+| Soil-profile converter (GroPoint Air-M)                         | RS485/M12 converter for GroPoint Profile probes; the probe is not included                                                                            | [GroPoint Air](dragino-gropoint-air.md)                                                                                                                                    |
+| Industrial vibration (IVS-LN)                                   | 12 V sensor with backup cell, ISO 20816-1 zones, alarms and datalog                                                                                   | [IVS-LN](dragino-ivs-ln-vibration.md)                                                                                                                                      |
+| Low-voltage control cable (LC04)                                | Class C four-channel output cable with immediate and timed downlinks                                                                                  | [LC04](dragino-lc04-control-cable.md)                                                                                                                                      |
+| Door sensor (LDS02)                                             | Two-part magnetic contact with open count, last-open duration and EDC mode                                                                            | [LDS02](dragino-lds02-door-sensor.md)                                                                                                                                      |
+| Generic sensor node (LSN50v2)                                   | Outdoor node with nine modes for I²C, ADC, DS18B20, distance, weight, counts and interrupts                                                           | [LSN50v2](dragino-lsn50v2-sensor-node.md)                                                                                                                                  |
+| DIN-rail I/O controller (LT-22222-L)                            | Class A/C controller with digital inputs, NPN outputs, relays and voltage/current inputs                                                              | [LT-22222-L](dragino-lt-22222-l-io-controller.md)                                                                                                                          |
+| Five-button LoRaWAN panel (PB05-L)                              | Wall push-button panel with sound/LED feedback, event history and alarm keys                                                                          | [PB05-L](dragino-pb05-l-push-button.md)                                                                                                                                    |
+| AI people counter (PF52)                                        | Mains-powered edge-AI camera counter that uplinks IN/OUT totals without images                                                                        | [PF52](dragino-pf52-people-flow.md)                                                                                                                                        |
+| UVC lamp sensor (UV254-LB)                                      | Indoor 254 nm probe with interrupt mode and battery-powered LoRaWAN reporting                                                                         | [UV254-LB](dragino-uv254-lb-uv-sensor.md)                                                                                                                                  |
 
 **Check these before you buy or deploy**
 
@@ -307,6 +349,18 @@ The manufacturer manuals contain a handful of conflicts and omissions that chang
 * **LTS5 processor, toolchain and protocol gaps.** The page says ESP32 in one place and ESP32-WROOM with 8 MB/16 MB options in another while the flash tool targets ESP32-S3, pins ESP-IDF 5.2.x with a compatibility warning and warns about SquareLine exports above 1.5.0; the §3/§4 example bodies and §8 FAQ are empty, the §7 `sort.c` example is unfinished with figure-number typos, the encryption byte printed as invalid is now fixed to `01`, the “0x55 or any other prefix except F1/F2/F3” rule is ambiguous, total-power and mechanical data are sparse, no band-suffix order matrix is given, and the workbook prices differ in VAT treatment.
 * **LA66s version, band and power-definition gaps.** The page is v1.0.4 while the older LA66 page shows v1.0.3, headlines 150–960 MHz alongside eight band-specific order codes, gives dimensions, pinout and land pattern only in figures, states <4 µA without sleep-mode conditions, repeats a humidity/temperature line, does not embed the AT command document, and publishes no price, packing list or workbook row.
 * **M2-USB driver name and update-scope limits.** §1.1 calls the bridge “CP1202” and the driver “CP2101” while the official schematic marks U5 = CP2102 (install the Silicon Labs CP210x VCP driver); the update path covers only LoRa-ST v3.x and NB-ST, the board is not a general M.2 Key-E dock or NVMe enclosure, and there is no workbook row, price, cable, enclosure or published electrical limit.
+* **BH01 workbook and examples.** The workbook's “exact manual not located” note is out of date; `AT+TIMEDSEND` and user-defined offset examples contradict their stated ranges, §4.2 attributes T/RH to the hub rather than the tags, and IP rating, weight and battery life are absent.
+* **CO2-LE capacity, interval and alarms.** Two 4000 mAh cells are called an 8000 mAh pack; life is >5 years in §1.1 but 2–8 years in §5.1; the 20-minute default conflicts with a 30,000 ms `AT+TDC=?` reply; calibration is lost on battery change.
+* **DMT01 single listing and arithmetic.** Only IoT-Shop lists it; there are no AT commands, base IP rating or §1.3 operating temperature. The BLE field order, `0x28` meaning and several negative/datalog temperature examples conflict with the tables.
+* **GroPoint probe and decoder.** The price excludes the probe; v1.0.0 has a −0.1 °C negative-temperature error and no `0x7FFF` check, so use v1.1. The 20-minute default conflicts with 30,000 ms, the 0x26 type table is copied from other products, and dimensions are blank.
+* **IVS-LN power and ranges.** It is 12 V DC with a backup cell, not battery-only; no suffix distinguishes 10–1600 Hz from 10–5000 Hz. The 20-minute default conflicts with 30,000 ms, alarm and datalog examples contradict their bytes, and dimensions, battery data and changelog are blank.
+* **LC04 is signal-level Class C.** It needs 8–28 V DC, not mains; the ACT table says `LVS04-L`; AT commands are claimed but unspecified; `0x28` has two meanings; datalog examples are unordered; `exit_flag_status` names nonexistent inputs; and firmware links are empty.
+* **LDS02 magnet, firmware and copy-paste.** The magnet is sold separately; the alarm byte, band list and firmware baseline differ by section; §7.4 captures LWL01; `water_leak_status` is LWL02; weight and IP rating are absent; v1.8.2 is needed for newer downlinks.
+* **LSN50v2 SKU and versions.** The Antratek row is the EU868 8500 mAh M12 variant. The manual mixes LoRaWAN 1.0.2/1.0.3, 128/192 KB flash and 4000/8500 mAh, omits MOD7–9 from parts of the AT list, conflicts on `AT+INTMOD` and uplink voltage, and hides the oil formula in an image.
+* **LT-22222-L channel count.** The §1.5 variant table is copied from LT-33222-L and says 3 DI/3 DO, but the payload tables allow 2+2. Band lists differ, MOD5 is called four bytes although `FFFF` is two, trigger and `AT+VOLMAX` text conflicts, and there is no OTA path.
+* **PB05-L model byte and sound bits.** The manual says the FPort 5 model byte is `0x3B`; the decoder checks `0x35`. The decoder also swaps `Sound_key`/`Sound_ACK`, AT examples for `STIME`, `CFM`, `ADR` and `DDETECT` differ, §2.3 says PB01-L, and §9 dimensions are blank.
+* **PF52 length and decoder.** FPort 2 is 15 bytes in the table but 11 in the example and decoder; the TTN script is a renamed SAC01L decoder with the wrong node type and undocumented datalog ports. The `AT+CFG` dump gives 120 s against a 20-minute default, and the 5 V supply current is unspecified.
+* **UV254 arithmetic and labels.** The worked example prints 1.537 mW/cm² for raw 1573; 1.573 is correct and the decoder agrees. The TTN decoder labels `0x16` as PS-LB, FPort 7 datalog is undocumented, the spare mA field is unexplained and “Internet Pin” is a typo.
 
 **Manufacturer resources**
 
@@ -319,6 +373,6 @@ The manufacturer manuals contain a handful of conflicts and omissions that chang
 
 **Batch status**
 
-All eight Dragino batches are complete: 59 Dragino pages across 8 batches, covering the eight gateway, concentrator and kit guides, the eight end-node and sensor guides, the eight industrial converter and sensor guides, the eight water-leak, contact, current, tilt, LA66 and SDI-12 guides, the eight LWL02, PB01/PB05, AIS01-LB, LCC01, LMS01/LLMS01, DS20L, TC01-LB and T68DL guides, the eight TrackerD/TrackerD-LS, LHT52, AirFlow-LN, BCN02, SE02/SE0X, POM01, CT04L and WSS/WS-K2 guides, the eight DR-PH01, DR-ECK, DR-ORP1, DR-DO1/DO2, DR-CL, TS01/TS200/TS4000, DR-SI…DR-FT PT100 and WSC2-Compact-LS 6-pin accessory guides, and the final three LTS5, LA66s and M2-USB guides above. Every page keeps the same source-reviewed specification, payload, diagram, downloads, troubleshooting and SEO/GEO structure. The LTC2-CS/FS/NA/LB rows are cellular/legacy variants already covered on the LTC1/LTC2 guide. The LA66s and M2-USB pages have no row in the 18 December 2026 retailer comparison workbook and are documented from the Dragino Documentation Center; the M2-USB is a bench debug accessory for NB-ST and LoRa-ST modules.
+All nine Dragino batches are complete: 71 Dragino pages across 9 batches, adding the twelve BH01, CO2-LE, DMT01, GroPoint Air, IVS-LN, LC04, LDS02, LSN50v2, LT-22222-L, PB05-L, PF52 and UV254-LB guides above. Every page keeps the same source-reviewed specification, payload, diagram, downloads, troubleshooting and SEO/GEO structure, including the flagged manual conflicts. The AI01/AI91 families are excluded because no official manual could be located; GroPoint Air is priced without its probe, and the PF52 decoder still carries a SAC01L identity.
 
 [Explore AIoT documentation](../aiot-wiki-home-page.md) · [OpenELAB Wiki home](../../)
