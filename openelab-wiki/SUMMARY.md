@@ -681,6 +681,9 @@
   * [Dragino TS01, TS200 and TS4000 Turbidity Probes: Modbus, Register Maps and WQS Integration](aiot/dragino/dragino-ts-turbidity-probes.md)
   * [Dragino DR-SI to DR-FT PT100 Probes: Ranges, Wiring and LTC1/LTC2 Integration](aiot/dragino/dragino-ltc-pt100-probes.md)
   * [Dragino WSC2-Compact-LS 6-Pin Weather Accessories: DR-THP-6P to DR-CAP-SE and Antenna](aiot/dragino/dragino-6p-weather-accessories.md)
+  * [Dragino LTS5 LoRa HMI Touch Screen: ESP32-S3, LA66, SquareLine, P2P and LoRaWAN Class C](aiot/dragino/dragino-lts5-lora-hmi-touch-screen.md)
+  * [Dragino LA66s LoRaWAN Module: Pinout, Power, Band Codes, AT Integration and Firmware](aiot/dragino/dragino-la66s-lorawan-module.md)
+  * [Dragino M.2 to USB Adapter: NB-ST and LoRa-ST Debugging, RUN/ISP Modes, CP2102 Driver and Schematic](aiot/dragino/dragino-m2-usb-adapter.md)
 
 ## Robotics
 
