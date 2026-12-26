@@ -696,6 +696,18 @@
   * [Dragino PB05-L LoRaWAN Push Button: Five Buttons, Buzzer Feedback, FPort 2/3/5 and Downlink Commands](aiot/dragino/dragino-pb05-l-push-button.md)
   * [Dragino PF52 LoRaWAN AI People Counter: FPort 2 Counts, Installation Height and Downlink Commands](aiot/dragino/dragino-pf52-people-flow.md)
   * [Dragino UV254-LB LoRaWAN UVC Radiation Sensor: FPort 2 Decoding, Interrupt Mode and AT Commands](aiot/dragino/dragino-uv254-lb-uv-sensor.md)
+  * [Dragino S31-CB / S31B-CB NB-IoT Temperature and Humidity Sensor: Payload and Setup](aiot/dragino/dragino-s31-cb-nb-iot-temperature-humidity.md)
+  * [Dragino D20-CB / D20-NB NB-IoT Temperature Sensor: DS18B20 Payload and Setup](aiot/dragino/dragino-d20-nb-iot-temperature.md)
+  * [Dragino SE01-CB / SE01-NB NB-IoT Soil Moisture and EC Sensor: Payload and Setup](aiot/dragino/dragino-se01-nb-iot-soil-moisture-ec.md)
+  * [Dragino SE0X-CB/CS NB-IoT Quad Soil Moisture and EC Transmitter: Setup and Payload](aiot/dragino/dragino-se0x-nb-iot-multi-probe-soil.md)
+  * [Dragino RS485-CB/CS NB-IoT Modbus and UART Converter: Setup and Payload](aiot/dragino/dragino-rs485-nb-iot-converter.md)
+  * [Dragino PS-CB/CS NB-IoT Pressure, Level and Differential Transmitter: Setup and Payload](aiot/dragino/dragino-ps-nb-iot-pressure-level.md)
+  * [Dragino CPL03-CB NB-IoT/LTE-M Pulse and Dry-Contact Sensor: Setup and Payload](aiot/dragino/dragino-cpl03-nb-iot-pulse-contact.md)
+  * [Dragino WQS-CB / WQS-CS NB-IoT Water Quality Transmitter: Probes, Payload and Setup](aiot/dragino/dragino-wqs-nb-iot-water-quality.md)
+  * [Dragino SW3L-CB NB-IoT Flow Sensor: Probes, Pulse Payload and Setup](aiot/dragino/dragino-sw3l-nb-iot-flow-sensor.md)
+  * [Dragino SN50v3-CB NB-IoT Sensor Node: 10 Modes, Wiring and Payloads](aiot/dragino/dragino-sn50v3-nb-iot-sensor-node.md)
+  * [Dragino WSC2-C Weather Station: Wiring, Payload Decode and AT Commands](aiot/dragino/dragino-wsc2-nb-iot-weather-station.md)
+  * [Dragino PS-CB-NA Analog Sensor Node: 0-20 mA, 0-30 V, Payload Decode and AT Commands](aiot/dragino/dragino-ps-cb-na-nb-iot-analog-sensor.md)
 
 ## Robotics
 
