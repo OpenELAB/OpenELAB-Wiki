@@ -708,6 +708,19 @@
   * [Dragino SN50v3-CB NB-IoT Sensor Node: 10 Modes, Wiring and Payloads](aiot/dragino/dragino-sn50v3-nb-iot-sensor-node.md)
   * [Dragino WSC2-C Weather Station: Wiring, Payload Decode and AT Commands](aiot/dragino/dragino-wsc2-nb-iot-weather-station.md)
   * [Dragino PS-CB-NA Analog Sensor Node: 0-20 mA, 0-30 V, Payload Decode and AT Commands](aiot/dragino/dragino-ps-cb-na-nb-iot-analog-sensor.md)
+* [Milesight](aiot/milesight/README.md)
+  * [Milesight AM102 / AM102L LoRaWAN Temperature and Humidity Sensor: Setup, Payload and Battery](aiot/milesight/milesight-am102-am102l-indoor-iaq-sensor.md)
+  * [Milesight AM103 / AM103L LoRaWAN CO2 IAQ Sensor: Setup, Payload, Calibration and Battery](aiot/milesight/milesight-am103-am103l-co2-iaq-sensor.md)
+  * [Milesight AM104 / AM107 LoRaWAN Indoor Ambience Sensor: Setup, Payload and Downlinks](aiot/milesight/milesight-am104-am107-indoor-ambience-sensor.md)
+  * [Milesight AM300 Series LoRaWAN IAQ Sensor: AM304L, AM305L, AM307, AM308 Setup and Payload](aiot/milesight/milesight-am300-series-indoor-ambience-sensor.md)
+  * [Milesight AM319 Class C LoRaWAN IAQ Sensor: Setup, HCHO/O3, Payload and USB Power](aiot/milesight/milesight-am319-class-c-iaq-sensor.md)
+  * [Milesight EM300-TH LoRaWAN IP67 Temperature and Humidity Sensor: Setup, Payload and Battery](aiot/milesight/milesight-em300-th-temperature-humidity-sensor.md)
+  * [Milesight EM320-TH LoRaWAN IP67 Temperature and Humidity Sensor: Setup, Payload and Downlinks](aiot/milesight/milesight-em320-th-temperature-humidity-sensor.md)
+  * [Milesight GS301 LoRaWAN Bathroom Odour Detector: NH3, H2S, Payload, Calibration and Battery](aiot/milesight/milesight-gs301-bathroom-odor-detector.md)
+  * [Milesight GS601 LoRaWAN Vape Detector: Payload, Alarms, Calibration and Downlinks](aiot/milesight/milesight-gs601-vape-detector.md)
+  * [Milesight TS101 LoRaWAN Insertion Temperature Sensor: Payload, Alarms and Battery](aiot/milesight/milesight-ts101-insertion-temperature-sensor.md)
+  * [Milesight TS201 LoRaWAN Temperature and Humidity Probe Sensor: Payload, D2D and Downlinks](aiot/milesight/milesight-ts201-temperature-sensor.md)
+  * [Milesight TS301 and TS302 (TS30x) LoRaWAN Temperature Sensor: Probes, Payload and Downlinks](aiot/milesight/milesight-ts301-ts302-temperature-sensor.md)
 
 ## Robotics
 
