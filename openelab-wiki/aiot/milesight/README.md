@@ -7,11 +7,11 @@ description: >-
 
 # Milesight
 
-Milesight (Xiamen Milesight IoT Co., Ltd.) builds LoRaWAN end devices, gateways and the Milesight Development Platform. These pages cover the **LoRaWAN sensor and control** catalogue across the five batches below, from indoor air quality and outdoor sensors to current transformers, smart buttons and UC controllers. Every guide uses official Milesight user guides and datasheets, cross-checked against the OpenELAB retailer comparison workbook of **18 December 2026**, and flags source conflicts.
+Milesight (Xiamen Milesight IoT Co., Ltd.) builds LoRaWAN end devices, gateways and the Milesight Development Platform. These pages cover the **LoRaWAN sensor, control and gateway** catalogue across the six batches below. Every guide uses official Milesight user guides and datasheets, cross-checked against the OpenELAB retailer comparison workbook of **18 December 2026**, and flags source conflicts.
 
 Each guide follows the same pattern: specifications and variant matrix, hardware layout, first-boot commissioning in ToolBox, LoRaWAN settings (OTAA/ABP, AppEUI `24E124C0002A0001`, FPort 85, the AppKey rule), payload layout with worked byte examples, downlinks, history and retransmission, a battery budget, deployment scenarios, an acceptance checklist, troubleshooting, FAQs, downloads and source notes.
 
-**Batches 1–5 cover thirty-six product-family pages plus this hub, for 37 Milesight pages on the OpenELAB wiki.** Batch 1: twelve air-quality, temperature, odour, vape and probe families. Batch 2: six EM300 application families. Batch 3: nine EM400/EM500 outdoor guides. Batch 4: the CT10x/CT3xx and the WS101 and WS156 buttons. Batch 5: the UC100, UC300, UC501/UC502, UC511 and UC512 controllers. Later batches cover the remaining workbook families (gateways, routers, cameras and other controllers).
+**Batches 1–6 cover forty-one product-family pages plus this hub, for 42 Milesight pages on the OpenELAB wiki.** Batch 1: twelve air-quality, temperature, odour, vape and probe families. Batch 2: six EM300 families. Batch 3: nine EM400/EM500 outdoor guides. Batch 4: CT10x/CT3xx and the WS101 and WS156 buttons. Batch 5: UC100, UC300, UC501/UC502, UC511 and UC512. Batch 6: five LoRaWAN gateways — UG65, UG67, UG63/UG63-4G, UG56 and SG50. Later batches cover the rest of the workbook (routers, cameras, other controllers).
 
 **Milesight LoRaWAN sensor guides — batch 1 (12 pages)**
 
@@ -74,22 +74,43 @@ Each guide follows the same pattern: specifications and variant matrix, hardware
 | [Milesight UC511 LoRaWAN solenoid valve controller](milesight-uc511-di-solenoid-valve-controller.md)         | UC511, UC511 (EA), UC511 (AI), UC511 (EA-AI)                                     | `01 75` battery, valve state `03 01`/`05 01`, counters `04 c8`/`06 c8`, DI `07 01`/`08 01`, pressure `09 7b` (AI only), alarms `0b f5`/`b9 7b`/`ff 12`, history `20 ce`/`21 ce`; Class A/B/C/C-to-B, D2D, solar with DC 5–24 V on EA |
 | [Milesight UC512 LoRaWAN solenoid valve controller](milesight-uc512-di-solenoid-valve-controller.md)         | UC512, UC512 (EA/AI); workbook `MIL-UC512-DI-ALT` legacy row                     | Same UC51x payload set; Class A/B only; no D2D, Class C, solar or DC input; 3 × 9000 mAh ER26500                                                                                                                                     |
 
+**Milesight LoRaWAN gateways — batch 6 (5 pages)**
+
+| Product guide                                                                                   | Models covered                           | Gateway role                                                                                                                                                                        |
+| ----------------------------------------------------------------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Milesight UG65 LoRaWAN gateway](milesight-ug65-lorawan-gateway.md)                             | UG65, UG65-L04EU / -L08EU (4G LTE Cat 3) | IP65 indoor; SX1302 8-channel, 27 dBm; 2 internal antennas + 1 N-female; PoE 802.3af, DC 9–24 V or 5 V USB-C; embedded NS of unstated size; Gateway Fleet controller for 100 agents |
+| [Milesight UG67 outdoor LoRaWAN gateway](milesight-ug67-outdoor-lorawan-gateway.md)             | UG67, UG67-L0xx (4G LTE)                 | IP67 outdoor; 2 × N-female LoRa + GNSS; PoE or 6–12 V M12; two packet-forwarder destinations; 100-agent fleet; LBT outside AU915/US915                                              |
+| [Milesight UG63 / UG63-4G mini LoRaWAN gateway](milesight-ug63-ug63-4g-mini-lorawan-gateway.md) | UG63, UG63-4G (L08GL, L09NA)             | 115 mm disc, IP30; SX1302 half-duplex; Ethernet, Wi-Fi AP/client, 4G Cat 1; embedded NS V1.0.3 with 20 devices and 3 applications                                                   |
+| [Milesight UG56 industrial LoRaWAN gateway](milesight-ug56-industrial-lorawan-gateway.md)       | UG56                                     | IP30 metal; SX1302 half-duplex only; PoE 802.3af or 5 V USB-C; quad-core Linux; LBT outside AU915/US915; DIN clip on new hardware only                                              |
+| [Milesight SG50 solar LoRaWAN gateway](milesight-sg50-solar-lorawan-gateway.md)                 | SG50; SP1530 30 W and SP1545 45 W panels | IP67 cast aluminium; 25,000 mAh solar and 12–24 V M12 input; LTE Cat 1; embedded NS V1.0.3 with 100 devices and 3 applications                                                      |
+
 **Shared LoRaWAN platform facts that apply across batches 1–5**
 
-* **LoRaWAN 1.0.2 and 1.0.3**, OTAA or ABP (WS101 also lists 1.1). Batches 2–4 are **Class A**; the batch 1 **Class C** exceptions are AM319 and GS601 on mains. Batch 5 is mixed: UC100 fixed **Class C**; UC300 LoRaWAN Class C (its `-L0xx` sibling is 4G LTE Cat 1); UC501 Class A or C; UC502 and UC512 Class A only; UC511 adds Class B, C-to-B and D2D.
-* **Default AppEUI (JoinEUI): `24E124C0002A0001`** on every sensor here. The **Application Port is 85** for both uplinks and downlinks.
+* **LoRaWAN 1.0.2 and 1.0.3**, OTAA or ABP (WS101 also lists 1.1). Batches 2–4 are **Class A**; the batch 1 **Class C** exceptions are AM319 and GS601 on mains. Batch 5 is mixed: UC100 fixed **Class C**; UC300 LoRaWAN Class C (`-L0xx` is 4G LTE Cat 1); UC501 Class A or C; UC502 and UC512 Class A only; UC511 adds Class B, C-to-B and D2D.
+* **Default AppEUI (JoinEUI): `24E124C0002A0001`** on every sensor here; the **Application Port is 85** for uplinks and downlinks.
 * **Default AppKey** for OTAA: the **Device EUI repeated twice since Q4 2025** on the EM500 family and in the CT10x, CT3xx, WS101, WS156 and all five UC guides; earlier devices shipped with `5572404C696E6B4C6F52613230313823`, which the EM400-UDL V1.1 and EM410-RDL guides still print alone. ABP uses the legacy string for NwkSKey/AppSKey and the 5th–12th serial digits as DevAddr.
-* **Device password** in ToolBox defaults to `123456`; change it. Configure over **NFC**, **Bluetooth** (EM410-RDL), **USB Type-C** (EM500, and the CT10x/CT3xx, which have no NFC or Bluetooth) or downlink. WS101 and WS156 are NFC-only. UC100/UC300 use **USB Type-C** or downlink; UC501/UC502 add NFC; the UC51x are **NFC-only** — no display, Bluetooth or PC port (the internal Type-C is console only).
+* **Device password** in ToolBox defaults to `123456`; change it. Configure over **NFC**, **Bluetooth** (EM410-RDL), **USB Type-C** (EM500, CT10x/CT3xx) or downlink. WS101, WS156 and the UC51x are NFC-only; UC100/UC300 use USB Type-C or downlink; UC501/UC502 add NFC.
 * **Regional bands**: CN470 / IN865 / RU864 / EU868 / US915 / AU915 / KR920 / AS923-1&2&3&4 by order code. On CN470/US915/AU915 the channel mask is set by index; with a Milesight gateway the index is **8–15**.
-* **Payload rule**: every message is `Channel + Type + Data`, little-endian; channel `ff` for settings and status, `01` battery, `03`/`04` primary temperature and humidity, `20 ce` (DI: `21 ce`) history. Temperature is `INT16/10` °C, humidity `UINT8/2` %RH, battery `UINT8` %. Decoders: [Milesight SensorDecoders](https://github.com/Milesight-IoT/SensorDecoders).
-* **The same channel/type means different things by model.** `05 00` is PIR (AM104/107, AM300, AM319), digital input (EM300-DI) or leak (EM300-SLD/ZLD/MLD); `06 00` magnet (EM300-MCS); `03 ed` level (EM300-CL); EM300-MLD has no `03 67` or `04 68`. Batch 4: `ff 2e` is the WS101 button uplink but the AM319 LED command, and `ff 02` is the CT3xx alarm interval. Batch 5: `ff 02` is the collecting interval on UC50x/UC51x, `ff 6a` carries the retransmission interval when byte 1 is `00` and the history report interval when `01`, pressure `09 7b` exists on UC51x AI variants only, and `ff 0f` is the device type (`00` A, `01` B, `02` C, `03` C-to-B). Decode by model and firmware, never by type byte alone.
+* **Payload rule**: `Channel + Type + Data`, little-endian; channel `ff` for settings and status, `01` battery, `03`/`04` primary temperature and humidity, `20 ce` (DI: `21 ce`) history. Temperature is `INT16/10` °C, humidity `UINT8/2` %RH, battery `UINT8` %. Decoders: [Milesight SensorDecoders](https://github.com/Milesight-IoT/SensorDecoders).
+* **The same channel/type means different things by model.** `05 00` is PIR (AM104/107, AM300, AM319), digital input (EM300-DI) or leak (EM300-SLD/ZLD/MLD); `06 00` magnet (EM300-MCS); `03 ed` level (EM300-CL); EM300-MLD has no `03 67` or `04 68`. Batch 4: `ff 2e` is the WS101 button uplink but the AM319 LED command; `ff 02` is the CT3xx alarm interval. Batch 5: `ff 02` is the UC50x/UC51x collecting interval, `ff 6a` is the retransmission interval when byte 1 is `00` and the history report interval when `01`, `09 7b` is pressure on UC51x AI variants only, and `ff 0f` is the device type (`00` A, `01` B, `02` C, `03` C-to-B). Decode by model and firmware, never by type byte alone.
 * **Report-interval grammar is not universal.** EM300-CL, EM320-TH, TS201, TS30x, EM410-RDL and the CT10x/CT3xx use `ff 8e` in **minutes**; the EM500 ToolBox setting is in minutes but its `ff 03` downlink carries **seconds**, as do WS101 and WS156. Read back the applied value.
 * **Downlinks** go on FPort 85 as `Channel + Type + Parameter`, starting with channel `ff` (or the documented `f9`/`fd`/`fc` group on TS30x). A reboot (`ff10ff`) is the safe first test downlink.
-* **Historical data** is stored locally: 1,280 entries on AM102, 640 on AM103, 18,000 on AM300/AM319, 2,800 on EM300-TH, 4,000 on TS201, 1,200 on TS101, 1,000 on EM300-DI and EM300-MLD, 2,800 on EM300-MCS/SLD/ZLD, 1,000 on each EM500 plus radar history on EM410-RDL; **none documented** on EM300-CL, EM400-UDL, CT10x, CT3xx, WS101 or WS156. In batch 5 the UC100 stores 800 records, the UC300 LoRaWAN and UC501/UC502 store and retrieve, the UC300 cellular model has none, and the UC51x storage commands are removed from the V1.4 protocol while V4.3 still prints a 1,000-record table — treat them as firmware-dependent. Range queries return at most 300 records.
+* **Historical data** is stored locally (1,280 entries on AM102, 640 on AM103, 18,000 on AM300/AM319, 2,800 on EM300-TH/MCS/SLD/ZLD, 4,000 on TS201, 1,200 on TS101, 1,000 on EM300-DI/MLD and each EM500); **none documented** on EM300-CL, EM400-UDL, CT10x, CT3xx, WS101 or WS156. In batch 5 the UC100 stores 800 records, the UC300 LoRaWAN and UC501/UC502 store and retrieve, the UC300 cellular model has none, and the UC51x storage commands were removed in the V1.4 protocol while V4.3 still prints a 1,000-record table — treat them as firmware-dependent. Range queries return at most 300 records.
 
-**Shared payload channel and type map across batches 1–5**
+**Gateways are not end devices — facts common to the five batch 6 pages**
 
-All five batches use channel byte, type byte, then **little-endian** value. This collision map is not a model decoder. Batch 5 adds Modbus (`f9 73`, `ff 19`, `ff 0e`, `08 db`) and UC51x valve records (`03 01`, `04 c8`, `0b f5`).
+* **Gateway EUI, not DevEUI.** A gateway has a Gateway EUI (label and status page) and a free-text Gateway ID, but no DevEUI, JoinEUI, AppKey, FPort or class; copy the EUI into the network-server gateway record exactly — a gateway never joins a server.
+* **Three forwarding paths.** An external LNS (ChirpStack, The Things Stack, DeviceHub, the Milesight Development Platform, Actility, AWS, LORIOT, Netmore, Orbiwise), the embedded network server, or a Milesight Gateway Fleet controller or agent role. Every enabled destination receives the same frames.
+* **Embedded-NS ceilings differ.** UG63 V1.0.3: 20 devices and 3 applications; SG50 V1.0.3: 100 devices and 3 applications. The UG65, UG67 and UG56 guides print no numeric ceiling — read it from the installed firmware. The fleet limit is 100 agents on the UG65 and UG67.
+* **Packets page: the latest 1,000 frames** with Device EUI, frequency, data rate and SNR — ask first whether the frame reached the gateway.
+* **LBT.** The UG67, UG56 and SG50 document listen-before-talk and state that AU915 and US915 do not support it; the reviewed UG65 guide exposes no LBT toggle.
+* **Default access.** SSID `Gateway_XXXXXX` (last six WLAN MAC digits), passphrase `iotpassword`, GUI `https://192.168.1.1`, `admin` / `password` — the SG50 uses `https://192.168.23.1`. The wired `192.168.23.150` procedure applies only to UG65 and UG67 firmware 60.0.0.46 or earlier.
+* **Power and enclosure.** UG65 IP65 indoor, 2.9 W typical; UG67 IP67 outdoor, 3.6 W, M12 pin 1 GND and pin 4 +12 V; UG63 IP30 disc, 1.3 W; UG56 IP30 metal, 1.8 W; SG50 IP67 solar, 0.8 W, M12 pin 1 DC− and pin 2 DC+, and the battery alone does not power it.
+* **SG50 solar claims.** “4 days without sunlight” is a laboratory guideline for 100 nodes at a 10-minute interval; charge the stored battery every 3 months. The UG63 and SG50 documents list no BACnet, Modbus, Node-RED or Python SDK; the UG65, UG67 and UG56 do.
+
+**Shared payload channel and type map across batches 1–6**
+
+All five sensor batches use channel byte, type byte, then **little-endian** value. This collision map is not a model decoder. Batch 5 adds Modbus (`f9 73`, `ff 19`, `ff 0e`, `08 db`) and UC51x valve records (`03 01`, `04 c8`, `0b f5`). The batch 6 gateways add no payload of their own: they forward LoRaWAN frames unchanged.
 
 | Channel / type                                                               | What it reports, layout and scaling                                                                                                                      | Models and cautions                                                                                                                                                 |
 | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -183,18 +204,18 @@ Send on **FPort 85**, matching model and firmware. `ff` commands use the shared 
 
 **Commissioning walkthrough: NFC, ToolBox and the first join**
 
-1. **Record the physical identity.** Photograph model, hardware/firmware revision, DevEUI, serial number and band suffix; confirm band and regional plan. Note probe model and serial while accessible (EM500 port, C/W transducer, EM410-RDL antenna).
-2. **Inspect and power the unit.** Check enclosure, gland, connector and battery tab. AM319 and GS601 need confirmed mains/Type-C and a Class C test; WS101/WS156 use ER14335 or 2 × CR2450; CT10x/CT3xx have no battery and harvest the conductor (CT3xx phase A only) or take 5 V USB-C. Batch 2: SLD/ZLD continuity, MLD membrane, MCS pairing, DI lead, CL wall compatibility. Batch 3: EM400-UDL is NFC-only, EM410-RDL adds Bluetooth, EM500 has internal USB-C; check probe, vent, O-ring and transducer, and cut/insulate the SMTC green wire. Batch 5: UC100/UC300 take DC 5–24 V (or 5 V Type-C) plus RS485 — check polarity, 120 Ω at both physical ends and common ground; UC50x takes 6 V/1.7 W solar plus DC 5–24 V on M12; UC51x need 12 V latching solenoids and, on AI units, a PS02/PS03 sensor.
-3. **Open Milesight ToolBox over NFC.** Enter the default password `123456`, change it, read device information, then set band/channel plan, OTAA/ABP, AppEUI, AppKey and report interval. Use USB Type-C where fitted; CT10x/CT3xx have no NFC, so configure by USB-C or downlink.
+1. **Record the physical identity.** Photograph model, hardware/firmware revision, DevEUI, serial number and band suffix; confirm band and regional plan. Note probe model and serial while accessible.
+2. **Inspect and power the unit.** Check enclosure, gland, connector and battery tab. AM319 and GS601 need confirmed mains/Type-C and a Class C test; WS101/WS156 use ER14335 or 2 × CR2450; CT10x/CT3xx harvest the conductor (CT3xx phase A only) or take 5 V USB-C. Batch 2: SLD/ZLD continuity, MLD membrane, MCS pairing, DI lead, CL wall compatibility. Batch 3: EM400-UDL is NFC-only, EM410-RDL adds Bluetooth, EM500 has internal USB-C; check probe, vent, O-ring, transducer, and cut or insulate the SMTC green wire. Batch 5: UC100/UC300 take DC 5–24 V (or 5 V Type-C) plus RS485 — check polarity, 120 Ω at both ends and common ground; UC50x takes 6 V/1.7 W solar plus DC 5–24 V on M12; UC51x need 12 V latching solenoids and, on AI units, a PS02/PS03 sensor.
+3. **Open Milesight ToolBox over NFC.** Enter the default password `123456`, change it, read device information, then set band/channel plan, OTAA/ABP, AppEUI, AppKey and report interval. CT10x/CT3xx have no NFC: configure by USB-C or downlink.
 4. **Register before the join.** Create an OTAA device with DevEUI, AppEUI `24E124C0002A0001` and the correct AppKey (DevEUI repeated twice since Q4 2025; otherwise `5572404C696E6B4C6F52613230313823`). Use FPort 85 and attach the model decoder first.
 5. **Join and confirm three things.** Join-accept in the server; a rising uplink with plausible battery, temperature and model fields; RSSI/SNR and gateway identity matching the intended gateway. A good signal with the wrong decoder is not success.
 6. **Test one downlink and one history path.** Send `ff 10 ff` to reboot and watch for an uplink; then change interval, read it back and retrieve a history record. Check TS30x probe ID and two channels, GS601 Class C receive window, and a short `fd 6b`/`fd 6c` window on EM410-RDL/EM500. EM400-UDL and batch 4 have no documented history. Batch 5: UC300 takes one command per message; UC300/UC50x history is `20 dc`/`20 dd`; `ff 04 ff` forces UC100 rejoin.
-7. **Run a model-specific physical test.** CL: calibrate full/empty. DI: feed a known pulse train. MCS: test gap open/closed. Leak sensors: wet probe/cable/membrane with real liquid, confirm alarm and clear; ZLD needs a route drawing because the payload gives no location. Batch 3: dip-tape comparison, ultrasonic sweep, tilt shutdown (20° EM400-UDL, 15° EM410-RDL), measured SWL depth, SMTC in real soil, PT100 ice point. Batch 4: compare CT with a clamp meter, verify CT3xx phase labels and phase-A supply, press every WS button through its modes. Batch 5: poll every Modbus register against a known slave value; exercise each UC300 relay, PT100 and analogue channel; switch UC50x GPIO, analogue DIP range (4–20 mA or 0–10 V), SDI-12 and RS485; open/close each UC51x solenoid, verify state and position feedback, and check `ff 0f` device type matches radio mode (`00` A, `01` B, `02` C, `03` C-to-B).
-8. **Record the acceptance baseline.** Save identity, firmware, AppKey source, band, gateway, interval, thresholds, first payload hex, decoded values, RSSI/SNR, battery, plus D2D peer DevEUI/key/channel if used. This makes later battery, drift or join complaints resolvable.
+7. **Run a model-specific physical test.** CL: calibrate full/empty. DI: feed a known pulse train. MCS: test gap open/closed. Leak sensors: wet probe/cable/membrane with real liquid, confirm alarm and clear; ZLD needs a route drawing. Batch 3: dip-tape comparison, ultrasonic sweep, tilt shutdown (20° EM400-UDL, 15° EM410-RDL), measured SWL depth, SMTC in real soil, PT100 ice point. Batch 4: compare CT with a clamp meter, verify CT3xx phase labels and phase-A supply, press every WS button through its modes. Batch 5: poll each Modbus register against a known slave value; exercise each UC300 relay, PT100 and analogue channel; switch UC50x GPIO, analogue DIP range (4–20 mA or 0–10 V), SDI-12 and RS485; open/close each UC51x solenoid, verify state and feedback, and check `ff 0f` matches the radio mode (`00` A, `01` B, `02` C, `03` C-to-B).
+8. **Record the acceptance baseline.** Save identity, firmware, AppKey source, band, gateway, interval, thresholds, first payload hex, decoded values, RSSI/SNR, battery, plus D2D peer DevEUI/key/channel if used.
 
 **Cross-family selection matrix**
 
-All families are Class A unless the row states another class.
+All families are Class A unless the row states another class. Batch 6 gateways are not end devices: no class, no join, no payload.
 
 | Family         | Power, radio class, rating and local history                                                                                                                                                 |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -235,6 +256,11 @@ All families are Class A unless the row states another class.
 | UC502          | 3 × 9000 mAh ER26500 Li-SOCl₂; **Class A only**; 600 records; wider temperature range                                                                                                        |
 | UC511          | Solar + rechargeable cells + DC 5–24 V (EA only); **Class A/B/C/C-to-B**, D2D, multicast; IP68; 2 latching solenoids; pressure on AI only; ≈8.4 yr Class A SF7, 1.1 yr Class B, 26 d Class C |
 | UC512          | 3 × 9000 mAh ER26500 Li-SOCl₂; **Class A/B only**, no D2D, Class C, solar or DC input; IP68; −30 to 70 °C; Class A >10 yr, Class B ≈6.2 yr SF7                                               |
+| UG65           | IP65 indoor; PoE 802.3af, DC 9–24 V or 5 V USB-C, 2.9 W typical; SX1302 half- or full-duplex, 27 dBm; 2 internal antennas + 1 N-female; embedded NS unstated; 100-agent fleet                |
+| UG67           | IP67 outdoor; PoE or 6–12 V M12, 3.6 W typical; 2 × N-female + GNSS; two packet-forwarder destinations; 100-agent fleet; LBT outside AU915/US915                                             |
+| UG63           | IP30 115 mm disc; PoE splitter, 5–12 V DC or 5 V USB-C, 1.3 W typical; embedded NS 20 devices / 3 apps; Ethernet, Wi-Fi, 4G Cat 1                                                            |
+| UG56           | IP30 metal; PoE 802.3af or 5 V USB-C, 1.8 W typical; SX1302 half-duplex; quad-core Linux; LBT outside AU915/US915                                                                            |
+| SG50           | IP67 solar; 25,000 mAh, 12–24 V M12, 0.8 W typical; embedded NS 100 devices / 3 apps; LTE Cat 1; single N-female                                                                             |
 
 EM410-RDL and every EM500 row run one 19000 mAh ER34615 cell.
 
@@ -292,71 +318,60 @@ Workbook prices are EUR incl. VAT unless marked: a purchasing snapshot, not a qu
 | UC512 `MIL-UC512-DI-868M-EA`                                               | €223.60                     | External antenna                                                                                                  |
 | UC512 `MIL-UC512-DI-ALT`                                                   | €117.81                     | “Old housing”; no current Milesight document — verify before ordering                                             |
 | Accessory `MIL-ACC-SOPAN-POLE` / `MIL-ACC-SOPAN-WALL`                      | €27.25 each                 | Solar-panel pole or wall mount for UC501/UC511                                                                    |
+| UG63 (row 82) / UG63-4G (row 83)                                           | €141.49 / €189.09           | No SKU recorded; confirm the LTE regional module                                                                  |
+| UG56 (row 81)                                                              | €248.59                     | No SKU recorded; confirm band, antenna and DIN accessory                                                          |
+| UG65 (row 84)                                                              | €400.91                     | No SKU recorded; confirm band, LTE region and antenna                                                             |
+| UG67 (row 85)                                                              | €942.36                     | `MIL-UG67-L08GL-868`, URL-derived; confirm band and LTE variant                                                   |
+| SG50 (row 56)                                                              | €979.25                     | No SKU; workbook row flagged for re-check                                                                         |
 
 **Decoder and integration guidance**
 
 * **Choose by model and firmware.** Check `04 68` vs `04 9a`, signed temperature, TS30x channel 2, DI legacy/current pulse and history, and missing T/RH on MLD/CL. Never classify by opcode alone: `05 00` is PIR, digital input or leak by model; `ff 06` is a threshold on one firmware path and alarm control on another.
 * **Keep time units straight.** `ff 03` takes seconds, `ff 8e` minutes, and TS30x collection uses `ff 02` in seconds. A minute value in a seconds field is a silent 60× error.
-* **Treat history and alarms as structured data.** `20 ce` has no single length — LGT 8 bytes, CO2 11, SMTC 10, PP/PT100/SWL/UDL 6, EM410-RDL 11 — so check model, timestamp width, mask and count. `83`/`84`, `93`/`94` and `b3`/`b4` are threshold, mutation or over-range events; never overwrite the last valid reading. Keep raw hex and FPort so a corrected decoder can replay history.
-* **Respect D2D limits.** It is not a substitute for LoRaWAN. TS30x receivers see channel 1 only; TS302 cannot use two magnet switches. WS101 and WS156 send D2D directly, and a LoRaWAN record appears only with “LoRa Uplink” enabled; they share RX2 and the D2D key. Test both devices before mounting.
+* **Treat history and alarms as structured data.** `20 ce` has no single length — LGT 8 bytes, CO2 11, SMTC 10, PP/PT100/SWL/UDL 6, EM410-RDL 11 — so check model, timestamp width, mask and count. `83`/`84`, `93`/`94` and `b3`/`b4` are threshold, mutation or over-range events: never overwrite the last valid reading. Keep raw hex and FPort so a corrected decoder can replay history.
+* **Respect D2D limits.** TS30x receivers see channel 1 only; TS302 cannot use two magnet switches. WS101 and WS156 send D2D directly, and a LoRaWAN record appears only with “LoRa Uplink” enabled; they share RX2 and the D2D key. Test both devices before mounting.
 * **Batch 3 sentinels and widths.** Light is UINT32 lux (`ffffffff` failure, `fffffffd` out of range); pressure `ffff`/`fffd` and depth/distance `fffd` are sentinels; radar strength is INT16 × 0.01 dBm; soil moisture ÷ 100 and conductivity raw µS/cm — publish null with a reason. Distance is not level: ultrasonic and radar report millimetres to target, EM500-SWL depth in centimetres; convert at the server and keep raw.
 * **CT scaling is family-specific.** CT10x current is `04 98` UINT16 ÷ 100 A; CT3xx phases are `04`/`06`/`08 99` UINT16 ÷ 10 A. Charge `03 97` (Ah, ÷ 100) is not current, and kWh is derived from Ah, voltage and power factor.
-* **WS101 and WS156 code sets differ.** WS101 `ff 2e` is one byte (`01` short, `02` long, `03` double); WS156 `ff 34` is three bytes (button, mode, trigger `00` short, `01` double, `02` long). Serial numbers differ: `ff 08` (6 bytes) on WS101, `ff 16` (8 bytes) on WS156.
-* **Log firmware at commissioning.** The GS301 H2S opcode/scaling conflict, EM300-TH calibration typo and TS30x erratum examples are firmware-sensitive; tickets starting with firmware and raw hex resolve faster.
-* **Batch 5 is three controller classes.** UC100 is a single-bus RS485 Modbus concentrator (fixed Class C, 32 channels); UC300 is cabinet I/O with LoRaWAN Class C or 4G LTE Cat 1; UC50x is an outdoor node with GPIO, analogue, SDI-12 and RS485. Pick the decoder by model, not family.
 * **UC51x has its own shape.** `03 01`/`05 01` valve state, `04 c8`/`06 c8` counters, `07 01`/`08 01` digital inputs and `09 7b` pressure (AI only); `b9 7b` is a collection error, never pressure. History is `20 ce` (9 bytes) or `21 ce` (6 bytes, AI only), not the `20 dc`/`20 dd`/`20 e0` records of UC300/UC50x. A UC51x is not RS485, Modbus or Bluetooth and has no display: NFC only.
-* **Protocol examples can be wrong.** The UC300 protocol reproduces a UC51x valve history frame it cannot emit, and the UC51x V4.3 history chapter outlives the V1.4 protocol that removed storage. Trust the captured frame, not the example.
 
 **Cross-family troubleshooting table**
 
-| Symptom                                                                         | Cause and fix across batches 1–5                                                                                                                     |
-| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Join fails immediately                                                          | Wrong AppKey, AppEUI, band or profile — try both AppKeys, confirm `24E124C0002A0001`                                                                 |
-| Joined but no uplink, or a downlink is ignored                                  | FPort, decoder, interval or opcode group — confirm FPort 85, raw uplink and applied interval; read back (`f9 6f`); check the downlink log            |
-| Temperature or humidity off by 10×, 2× or negative                              | INT16 read unsigned, or `04 68` (÷ 2) used where `04 9a` (÷ 10) is needed — decode `03 67` signed (`ff f6` = −1.0 °C); EM320-TH and TS30x are 16-bit |
-| Payload nonsense after a model swap                                             | Decoder still on the old model — check model, firmware, decoder; GS601 has its own scheme                                                            |
-| AM300 or AM319 fields missing                                                   | The variant has no such sensor — confirm the suffix (PM, HCHO, O3)                                                                                   |
-| PIR keeps triggering                                                            | Light, HVAC or curtains — adjust placement, hold time and interval                                                                                   |
-| GS301 H2S differs from another unit                                             | Firmware 1.1 `05 7d` ÷ 100 against `06 7d` ÷ 1000 — record firmware and compare raw hex                                                              |
-| GS601 never receives a downlink                                                 | Not on a Class C schedule, or wrong command scheme — use single-byte commands (`60`, `61`, `6e`)                                                     |
-| TS30x probe not detected                                                        | Connector, probe type or mapping — check seating and the `ff a0` ID report; TS302 takes one magnet switch                                            |
-| Battery falls faster than expected                                              | Interval, SF, retransmission, screen or gas-cell load — recalculate the budget; watch for a 60× unit error                                           |
-| History gaps                                                                    | Storage disabled, records wrapped or a replay missed — check `ff 68`, capacity, `20 ce` and inquiry limits                                           |
-| NFC cannot read                                                                 | Phone position, case thickness or low battery — move the phone round the marked area; use Type-C where fitted                                        |
-| EM300-CL reads uncalibrated or sensor error                                     | No calibration, disconnected electrode or unsuitable wall — non-metallic container, run both calibrations, check `83 ed`                             |
-| EM300-DI pulse count wrong or absent                                            | Interface mode, contact bounce or mixed payload — digital or counter mode; dry contact ≤250 µs at ≤2 kHz; `05 c8` against `05 e1`                    |
-| DI flow or outage alarm ten times off                                           | The `ff a1` timeout is in seconds — decode bytes 4–7 as UINT32 seconds                                                                               |
-| MLD decodes 0 °C / 0 %RH after a leak                                           | Fixed `000000` placeholders read as T/RH — use an MLD-only decoder; no `03 67` or `04 68`                                                            |
-| MCS state random or never changes                                               | Gap outside 20–30 mm, ferrous frame or loose magnet — test both travel ends, try non-ferrous spacers                                                 |
-| Leak sensor alarms while dry, or misses a wet area                              | Element outside the water path, contaminated or on metal — test with the real liquid, keep connectors dry                                            |
-| ZLD alarms but the leak cannot be found                                         | The cable reports a zone, not a distance — use the route drawing, split long routes, add SLD probes                                                  |
-| EM400-UDL or EM500-UDL distance jumps or misses the surface                     | Foam, steam, side-wall echo or dead zone — mount clear of walls, clean the transducer, compare with a dip tape                                       |
-| EM410-RDL accuracy far worse than ±2 mm                                         | Ripples, foam, slope or a badly aimed 8° beam — re-level, clear the beam, use the tuning commands; ±2 mm needs a still surface                       |
-| Light reads 4,294,967,295 lux or pressure 65,535 kPa                            | `ffffffff`, `fffffffd`, `ffff`, `fffd` sentinels — publish null with a reason; check the light head or probe vent                                    |
-| EM500-SWL depth low or drifting                                                 | Flooded vent tube, probe on the floor or wrong range — suspend the probe, leave the vent open, confirm the range code                                |
-| EM500-SMTC reads 0 % or 65,535 µS/cm                                            | Probe in air, poor contact, all-`ff` failure or the green wire shorting — re-seat, insulate the green wire, reject all-`ff`                          |
-| CT reads 0 A, shows low voltage, or a CT3xx dies when one phase is switched off | Below the interval minimum, latch open, two conductors clamped or phase-A supply lost — one conductor, phase A CT on the phase A wire, 5 V USB-C     |
-| CT current is ten times high or low                                             | A CT3xx ÷ 10 decoder on CT10x ÷ 100 data, or vice versa — `04 98` ÷ 100, `04`/`06`/`08 99` ÷ 10                                                      |
-| WS press produces no uplink                                                     | Not joined, press mode disabled, or D2D on without “LoRa Uplink” — read the device over NFC and enable both                                          |
-| WS156 screen blank or faint in a cold lobby                                     | E-ink is rated 0–50 °C inside a −10 to +50 °C device — check the site's minimum temperature and the weekly refresh                                   |
-| WS101 double press reported as a short press                                    | Active mode lacks double press, or presses more than 3 s apart — enable `ff 74`; WS156 uses 1.5 s thresholds                                         |
-| UC100 values land on the wrong channel                                          | Uplink IDs are `00`–`1f` while `ff ef` downlinks number `01`–`20` — subtract one, and decode the `f9 73` header                                      |
-| UC100 reports `ff 15 00` for every channel                                      | A/B swapped, missing or doubled 120 Ω termination, baud or parity mismatch, or a dead slave — listen on the bus with a USB-RS485 analyser            |
-| UC300 relay does nothing, or one of two downlinks is lost                       | One command per downlink message, and a DO must be enabled in ToolBox; check `ff 93` and the device type byte `02`                                   |
-| UC501 analogue or GPIO reads 0 or full scale                                    | DIP switch on the other range (4–20 mA or 0–10 V), no sensor supply, or the GPIO not set as an output                                                |
-| UC51x valve does not move                                                       | The `ff 1d` sequence byte must increment on every command; check the 12 V coil, polarity and the `f9 a5` reply                                       |
-| UC51x pressure stays at 0, or its history query returns no data                 | Only an AI variant with a PS02/PS03 sensor reports `09 7b`; V1.4 removed storage — treat history as firmware-dependent and buffer at the server      |
-| UC502 or UC512 ignores a downlink                                               | Class A only: send immediately after an uplink — neither has a Class C receive window                                                                |
+| Symptom                                                                         | Cause and fix across batches 1–5                                                                                                                                          |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Join fails immediately                                                          | Wrong AppKey, AppEUI, band or profile — try both AppKeys, confirm `24E124C0002A0001`                                                                                      |
+| Joined but no uplink, or a downlink is ignored                                  | FPort, decoder, interval or opcode group — confirm FPort 85, raw uplink and applied interval; read back (`f9 6f`); check the downlink log                                 |
+| Temperature or humidity off by 10×, 2× or negative                              | INT16 read unsigned, or `04 68` (÷ 2) used where `04 9a` (÷ 10) is needed — decode `03 67` signed (`ff f6` = −1.0 °C); EM320-TH and TS30x are 16-bit                      |
+| GS301 H2S differs from another unit                                             | Firmware 1.1 `05 7d` ÷ 100 against `06 7d` ÷ 1000 — record firmware and compare raw hex                                                                                   |
+| GS601 never receives a downlink                                                 | Not on a Class C schedule, or wrong command scheme — use single-byte commands (`60`, `61`, `6e`)                                                                          |
+| Battery falls faster than expected                                              | Interval, SF, retransmission, screen or gas-cell load — recalculate the budget; watch for a 60× unit error                                                                |
+| History gaps                                                                    | Storage disabled, records wrapped or a replay missed — check `ff 68`, capacity, `20 ce` and inquiry limits                                                                |
+| NFC cannot read                                                                 | Phone position, case thickness or low battery — move the phone round the marked area; use Type-C where fitted                                                             |
+| EM300-CL reads uncalibrated or sensor error                                     | No calibration, disconnected electrode or unsuitable wall — non-metallic container, run both calibrations, check `83 ed`                                                  |
+| Leak sensor alarms while dry, or misses a wet area                              | Element outside the water path, contaminated or on metal — test with the real liquid, keep connectors dry                                                                 |
+| EM400-UDL or EM500-UDL distance jumps or misses the surface                     | Foam, steam, side-wall echo or dead zone — mount clear of walls, clean the transducer, compare with a dip tape                                                            |
+| EM410-RDL accuracy far worse than ±2 mm                                         | Ripples, foam, slope or a badly aimed 8° beam — re-level, clear the beam, use the tuning commands; ±2 mm needs a still surface                                            |
+| Light reads 4,294,967,295 lux or pressure 65,535 kPa                            | `ffffffff`, `fffffffd`, `ffff`, `fffd` sentinels — publish null with a reason; check the light head or probe vent                                                         |
+| EM500-SMTC reads 0 % or 65,535 µS/cm                                            | Probe in air, poor contact, all-`ff` failure or the green wire shorting — re-seat, insulate the green wire, reject all-`ff`                                               |
+| CT reads 0 A, shows low voltage, or a CT3xx dies when one phase is switched off | Below the interval minimum, latch open, two conductors clamped or phase-A supply lost — one conductor, phase A CT on the phase A wire, 5 V USB-C                          |
+| CT current is ten times high or low                                             | A CT3xx ÷ 10 decoder on CT10x ÷ 100 data, or vice versa — `04 98` ÷ 100, `04`/`06`/`08 99` ÷ 10                                                                           |
+| WS press produces no uplink                                                     | Not joined, press mode disabled, or D2D on without “LoRa Uplink” — read the device over NFC and enable both                                                               |
+| UC100 values land on the wrong channel                                          | Uplink IDs are `00`–`1f` while `ff ef` downlinks number `01`–`20` — subtract one, and decode the `f9 73` header                                                           |
+| UC100 reports `ff 15 00` for every channel                                      | A/B swapped, missing or doubled 120 Ω termination, baud or parity mismatch, or a dead slave — listen on the bus with a USB-RS485 analyser                                 |
+| UC300 relay does nothing, or one of two downlinks is lost                       | One command per downlink message, and a DO must be enabled in ToolBox; check `ff 93` and the device type byte `02`                                                        |
+| UC501 analogue or GPIO reads 0 or full scale                                    | DIP switch on the other range (4–20 mA or 0–10 V), no sensor supply, or the GPIO not set as an output                                                                     |
+| UC51x valve does not move                                                       | The `ff 1d` sequence byte must increment on every command; check the 12 V coil, polarity and the `f9 a5` reply                                                            |
+| UC51x pressure stays at 0, or its history query returns no data                 | Only an AI variant with a PS02/PS03 sensor reports `09 7b`; V1.4 removed storage — treat history as firmware-dependent and buffer at the server                           |
+| UC502 or UC512 ignores a downlink                                               | Class A only: send immediately after an uplink — neither has a Class C receive window                                                                                     |
+| A gateway shows no uplinks on the server                                        | Destination saved but not enabled, wrong port, protocol or TLS setting, or a Gateway EUI mismatch — enable it, match the EUI and check the Packets page for the raw frame |
+| A gateway is unreachable at its old address                                     | The `192.168.23.150` procedure is for UG65/UG67 firmware 60.0.0.46 or earlier — use `https://192.168.1.1`, and `https://192.168.23.1` on the SG50                         |
+| An agent never appears in Gateway Fleet                                         | No outbound path behind carrier-grade NAT, missing Security Connect certificates, or the controller position overwritten by the agent's own GNSS fix                      |
+| The SG50 stops reporting in winter                                              | Solar yield below the load — check the 15°, 45° or 75° panel angle, battery state and the 4-day laboratory figure; the battery alone cannot power the unit                |
 
 **Frequently asked questions**
 
 **Can I use one decoder for every Milesight sensor in these five batches?** No. Channel numbering, humidity width, history length and state codes differ by model. Use one decoder per model and keep the raw frames.
 
-**Which pages need mains power or a wired supply?** AM319 and GS601 are Class C on mains power. CT10x and CT3xx harvest the monitored conductor (CT3xx from phase A only) or take 5 V USB-C; the rest are battery Class A.
-
 **Which EM300 leak sensor should I choose?** EM300-SLD for a **point** (drain pan, sump), EM300-ZLD for a **route** (floor edge, wall, trench, pipe) and EM300-MLD for a **flat area**. SLD and ZLD report state, not distance; MLD has no T/RH.
-
-**Does EM300-CL work on a metal tank, or measure T/RH?** No to both. Its IP30 electrode is for insulating non-metallic containers; T/RH and local history are not documented.
 
 **Which outdoor level sensor should I choose?** EM400-UDL is the entry ultrasonic unit with no local history; EM500-UDL adds 1,000-record history, thresholds and D2D; EM410-RDL is 60 GHz radar over 0.3–12 m, IP68, 8° beam, ±2 mm only on a still, flat surface.
 
@@ -366,91 +381,77 @@ Workbook prices are EUR incl. VAT unless marked: a purchasing snapshot, not a qu
 
 **Why do CT10x and CT3xx current values decode 10× apart?** CT10x reports RMS current as `04 98` UINT16 ÷ 100 A on one phase; CT3xx reports `04 99`, `06 99` and `08 99` UINT16 ÷ 10 A. Charge (`03 97`, Ah) and energy (`10 99`, kWh) are separate cumulative registers; never share one parser.
 
-**Do CTs need batteries, NFC or a Bluetooth app?** No. They harvest the monitored conductor (CT3xx from phase A only) or take 5 V USB-C; configure over USB Type-C or downlink. No battery, NFC or local history is documented.
-
 **WS101 or WS156?** WS101 is a one-button scene or SOS trigger (3-second thresholds, one-byte `ff 2e` event); WS156 is a six-button e-ink panel (1.5-second thresholds, three-byte `ff 34` event). Both are Class A, NFC-configured and D2D-capable.
-
-**I pressed the button but nothing appears in the server. Is that a fault?** Not necessarily: with D2D enabled and “LoRa Uplink” off, the press goes only to the paired device; RX2 is shared. Enable LoRa Uplink to record it.
 
 **Which UC controller do I need?** UC100 for one RS485 Modbus bus; UC300 for cabinet relays, PT100, analogue and digital I/O with LoRaWAN or 4G; UC501/UC502 for an outdoor node with GPIO, analogue, SDI-12 and RS485; UC511/UC512 for two latching solenoid valves.
 
 **Is the UC300 cellular model the same product?** No. `-470M`/`-868M`/`-915M` are LoRaWAN Class C and `-L0xx` is 4G LTE Cat 1. There is no dual radio, and the cellular model documents no storage, retrievability, retransmission or D2D.
 
-**UC501 or UC502?** UC501 is solar with two ICR18650 cells and supports Class A/C plus multicast. UC502 uses three 9000 mAh Li-SOCl₂ cells: Class A only, no multicast, wider temperature range, and a DC input that does not charge the cells.
-
 **UC511 or UC512?** UC511 adds Class B, Class C and C-to-B, D2D, multicast and a DC input, but its Class C figure is 26 days. UC512 is Class A/B only on Li-SOCl₂: over 10 years in Class A and −30 °C.
 
 **Does UC51x report water pressure, or store history?** Pressure only on AI variants with a PS02 or PS03 sensor; no UC51x is RS485 or Modbus, and they configure over NFC only. The V4.3 guide prints history but the V1.4 protocol removed storage commands: treat it as firmware-dependent.
 
+**Is a Milesight gateway a LoRaWAN end device?** No. It has a Gateway EUI instead of a DevEUI, no AppKey, JoinEUI or FPort, and it is never joined: it forwards frames to an external LNS, to its embedded network server, or within a Gateway Fleet.
+
+**How many devices can the embedded network server hold?** UG63: 20 devices and 3 applications; SG50: 100 devices and 3 applications, both V1.0.3. The UG65, UG67 and UG56 guides print no ceiling — read it from the installed firmware and use an external LNS beyond a pilot.
+
+**UG65 or UG67?** UG65 is IP65 for indoor or protected sites with two internal antennas and one N-female port; UG67 is IP67 outdoor with two N-female ports, GNSS, M12 DC power and pole mounting. Both are SX1302 8-channel, 27 dBm, and fleet controllers for 100 agents.
+
+**Which gateway needs which network server?** Every one of them forwards to an external LNS; only the UG63 and SG50 print a numeric embedded-NS limit. A gateway purchase is a network-server decision first.
+
 **Buyer checks before you order (batch 1)**
 
-1. **Band suffix and display.** The workbook mixes `-868`, `-868M` and unsuffixed SKUs; confirm the band code on the order (`-868M` is a shop suffix, not a different radio). `L` models (AM102L, AM103L, AM307L, AM308L) have **no E-ink screen** and the longer battery life.
-2. **Radio class.** AM319 and GS601 are **Class C** on mains power (Type-C, PoE splitter or 5 V supply); everything else in batch 1 is battery-powered Class A.
-3. **Missing workbook rows.** AM304L and AM305L are absent from the December 2026 workbook, and AM107 exists only as an EXP-Tech row (`EXP-R58-042`, €165.00 excl. VAT, “AM107-868M”) with no IoT-Shop row for the AM104 either.
-4. **Calibration and accuracy.** AM102/AM103 humidity is ±2 % RH at 25 °C typical and CO2 ±(30 ppm + 3 %) — comfort control, not a certified laboratory. HCHO or O3 needs the AM319 variants, whose cells are consumables (6-year HCHO, 2-year O3); TS30x accuracy comes from the probe datasheet, not the user guide.
-5. **AppKey rule.** Units produced since Q4 2025 use the DevEUI-based default AppKey. If your join fails, try both keys before suspecting the gateway.
+1. **Band suffix and display.** The workbook mixes `-868`, `-868M` and unsuffixed SKUs; confirm the band code on the order (`-868M` is a shop suffix). `L` models (AM102L, AM103L, AM307L, AM308L) have **no E-ink screen** and the longer battery life.
+2. **Radio class.** AM319 and GS601 are **Class C** on mains power (Type-C, PoE splitter or 5 V supply); everything else in batch 1 is battery Class A.
+3. **AppKey rule.** Units made since Q4 2025 use the DevEUI-based default AppKey; if a join fails, try both keys before suspecting the gateway.
 
 **Buyer checks before you order (batch 2)**
 
 1. **Choose the leak geometry before the model.** A point probe, a route cable and a printed area membrane are not interchangeable: SLD covers a known low point, ZLD a line, MLD a flat area, and none reports the leak position.
-2. **Resolve the ZLD cable question in writing.** The guide says the standard 3 m single-connector cable cannot be chained, yet the workbook lists `EM300-ZLD-3m-extension-Cable` (€35.58) and `MIL-EM300-ZLD-010` (€121.26): ask about connector count, replacement or extension, and hardware revision.
-3. **Check the EM300-DI meter interface.** The 3.5 mm lead takes a dry-contact, passive-pulse or digital input: confirm a volt-free output, pulse width ≤250 µs, frequency ≤2,000 Hz, and the meter's pulses-per-unit conversion.
-4. **Check the EM300-CL container.** Insulating rigid non-metallic walls only (plastic, glass, acrylic); metal, concrete, wood, ceramic tile, thick or absorbent walls and bag-in-box are unsuitable. The electrode is IP30 and stays outside the liquid.
-5. **Check the EM300-MCS magnet installation.** The documented gap is 20–30 mm and steel frames or nearby motors change the field; the datasheet's “1.5 m cable length” conflicts with the cable-less two-part magnet in the guide — verify the kit before a concealed installation.
-6. **Confirm the battery version and price scope.** Datasheets list a 4000 mAh ER18505 and, for several models, an 8000 mAh option, while workbook rows rarely state the fitted capacity. The “around 10 years” figures assume SF7, a stated interval and a low alarm rate; kits exclude clips, cable ties, pipe mounts, spacers and replacement membrane.
+2. **Resolve the ZLD cable question in writing.** The guide says the standard 3 m single-connector cable cannot be chained, yet the workbook lists `EM300-ZLD-3m-extension-Cable` (€35.58) and `MIL-EM300-ZLD-010` (€121.26): ask about connector count, extension or replacement, and hardware revision.
+3. **Confirm the battery version and price scope.** Datasheets list a 4000 mAh ER18505 and, for several models, an 8000 mAh option, while workbook rows rarely state the fitted capacity. The “around 10 years” figures assume SF7, a stated interval and a low alarm rate; kits exclude clips, cable ties, pipe mounts, spacers and replacement membrane.
 
 **Buyer checks before you order (batch 3)**
 
 1. **Probe and range before price.** EM400-UDL and EM500-UDL are sold by probe (C050/C100/W050/W100), EM500-SWL by range (0–3/5/10 m, custom to 200 m) and EM500-PT100 needs a separate T050/T200/T500/T800 probe. The workbook's `MIL-EM400-UDL-868M-C050` probe and `MIL-EM500-SWL15` range do not match the documented variant lists — confirm both in writing.
-2. **IP rating belongs to the part, not the family.** Transceiver IP67; EM500-PP probe and EM500-LGT light head IP65; EM500-PT100 T200 IP67 but T050/T500/T800 IP30; EM500-SWL and SMTC probes IP68; EM410-RDL IP68 at 1 m for 48 h.
-3. **No local history on EM400-UDL, and D2D is model-specific.** Choose EM500-UDL, EM410-RDL or another EM500 if outage backfill matters; D2D is listed only for EM500-PP, EM500-PT100, EM500-SMTC and EM500-UDL.
-4. **Hazardous areas.** EM410-RDL's product page shows an ATEX image but the datasheet approval table lists only CE/FCC (LoRaWAN) and CE (cellular); no EM400/EM500 page lists ATEX or IECEx.
-5. **Band, AppKey and sentinels.** Several batch-3 SKUs carry no band suffix, the EM400-UDL and EM410-RDL guides still print the legacy AppKey, and the decoder must publish null for `ffff`, `fffd` and `ffffffff`.
+2. **No local history on EM400-UDL, and D2D is model-specific.** Choose EM500-UDL or EM410-RDL if outage backfill matters; D2D is listed only for EM500-PP, EM500-PT100, EM500-SMTC and EM500-UDL.
+3. **Band, AppKey and sentinels.** Several batch-3 SKUs carry no band suffix, the EM400-UDL and EM410-RDL guides still print the legacy AppKey, and the decoder must publish null for `ffff`, `fffd` and `ffffffff`.
 
 **Buyer checks before you order (batch 4)**
 
-1. **Electrical work and clamp fit come first.** A licensed electrician, a permit and a safe working method are prerequisites. Measure the conductor's outside diameter against the wire hole — Ø16 mm on CT101/CT103, Ø24.2 mm on CT303, Ø36.5 mm on CT105/CT305, Ø51 mm on CT310 — and check panel depth and phase spacing for CT310's \~856 g clamps.
-2. **Minimum reporting current decides whether you need 5 V USB.** Induced power works only above the model minimum (CT101 1.5 A, CT103 3 A, CT105 5 A, CT303 3 A, CT305 5 A, CT310 10 A at a 1-minute interval; lower at 10 minutes). Budget a regulated USB-C supply on low-load circuits; the same port serves configuration and the optional NTC lead.
-3. **CT3xx must be powered from phase A.** The datasheet and installation chapter require the phase A CT on the phase A wire or the device powers off, while another line says connectors need no order matching. Record the phase map and verify it with a known load.
-4. **Pick the button by press model and count.** WS101 is one button with 3-second thresholds and a one-byte `ff 2e` event; WS156 is six buttons with 1.5-second thresholds and a three-byte `ff 34` event. WS101 Scene is white and SOS is red; no separate SOS payload is documented. Guide V1.4 marks the WS136 discontinued and its product page is 404 — the `MIL-WS136` row is legacy; order WS156.
-5. **No local history and no hazardous-area approval.** None of the four documents history storage or a query, and the datasheets list CE, FCC and UL508 (plus LoRaWAN Certified and RoHS for the WS models) with no ATEX/IECEx statement. CT IP30 is indoor-only, and the e-ink screen is rated 0–50 °C.
+1. **Electrical work and clamp fit come first.** A licensed electrician, a permit and a safe working method are prerequisites. Measure the conductor against the wire hole — Ø16 mm on CT101/CT103, Ø24.2 mm on CT303, Ø36.5 mm on CT105/CT305, Ø51 mm on CT310 — and check panel depth and phase spacing for CT310's \~856 g clamps.
+2. **Minimum reporting current decides whether you need 5 V USB.** Induced power works only above the model minimum (CT101 1.5 A, CT103 3 A, CT105 5 A, CT303 3 A, CT305 5 A, CT310 10 A at a 1-minute interval; lower at 10 minutes). Budget a regulated USB-C supply on low-load circuits; the port also serves configuration and the optional NTC lead.
+3. **CT3xx must be powered from phase A.** The datasheet requires the phase A CT on the phase A wire or the device powers off, while another line says connectors need no order matching. Record the phase map and verify it with a known load.
+4. **No local history and no hazardous-area approval.** None of the four documents history storage or a query, and the datasheets list CE, FCC and UL508 (plus LoRaWAN Certified and RoHS for the WS models) with no ATEX/IECEx statement. CT IP30 is indoor-only; the e-ink screen is rated 0–50 °C.
 
 **Buyer checks before you order (batch 5)**
 
 1. **Radio, band and antenna come first.** Confirm the `-868M`, `-915M` or `-470M` code against the regional plan, internal or `EA` external antenna, and whether a UC51x is needed as an AI pressure variant — the AI is ordered explicitly and a non-AI unit never reports pressure.
 2. **UC300: read the order code, not the name.** `MIL-UC300-868M` is LoRaWAN Class C; `MIL-UC300-L05EU` is 4G LTE Cat 1 with no documented storage, retrievability, retransmission or D2D.
-3. **UC501 or UC502 is a power and class decision.** Solar with Class A/C and multicast (UC501) against Li-SOCl₂, Class A only, no multicast and a wider temperature range (UC502).
-4. **UC511 or UC512 is a class, D2D and power decision.** Class C or D2D needs the UC511 and a sunny site — its Class C figure is 26 days. The UC512 has no D2D, no Class C, no solar and no DC input.
-5. **Pressure needs an AI variant plus a PS02/PS03 sensor, and the UC51x is NFC-only.** No display, no Bluetooth, no RS485 and no Modbus: plan a phone with ToolBox and a matching 12 V latching solenoid. UC51x history is firmware-dependent: storage and retransmission were removed in the V1.4 protocol while the V4.3 guide still prints a 1,000-record history chapter. The workbook's `MIL-UC512-DI-ALT` row (“old housing”, €117.81) has no current Milesight document — confirm what ships before ordering.
+3. **Pressure needs an AI variant plus a PS02/PS03 sensor, and the UC51x is NFC-only.** No display, no Bluetooth, no RS485 and no Modbus: plan a phone with ToolBox and a matching 12 V latching solenoid. UC51x history is firmware-dependent: storage and retransmission were removed in the V1.4 protocol while the V4.3 guide still prints a 1,000-record history chapter. The workbook's `MIL-UC512-DI-ALT` row (“old housing”, €117.81) has no current Milesight document — confirm what ships before ordering.
 
-**Documentation conflicts and gaps flagged in these five batches**
+**Buyer checks before you order (batch 6)**
+
+1. **Pick the enclosure before the feature list.** UG65 IP65 indoor, UG67 IP67 outdoor, UG63 IP30 disc, UG56 IP30 metal, SG50 IP67 solar. Only the UG67 and SG50 are outdoor-rated, and only the SG50 carries an internal battery.
+2. **Decide the network server first.** Embedded NS: 20 devices / 3 applications on the UG63, 100 / 3 on the SG50, unstated on the UG65, UG67 and UG56. The 100-agent Gateway Fleet supervises gateways; it is not a join server.
+3. **Power, cellular and revision checks.** PoE 802.3af on the UG65, UG67 and UG56; M12 DC on the UG67 (6–12 V) and SG50 (12–24 V); the SG50 battery alone does not power the unit and “4 days without sunlight” is a laboratory guideline. Latest guides: UG65 V2.15 and UG67 V1.16 (20 November 2026), UG63 V2.3 and SG50 V1.4 (21 August 2026), UG56 V1.8 (22 December 2026). No UG63 quick-guide PDF was found; the UG56 DIN clip applies to new hardware only.
+
+**Documentation conflicts and gaps flagged in these six batches**
 
 * **AM107 naming:** workbook `AM107-868M` vs datasheet `AM107`; `M` is a shop suffix.
 * **AM300 datasheets:** `am30xl-datasheet-en.pdf` (AM304L–308) and `am300-series-datasheet-en.pdf` (AM307–319) disagree; both tables are reproduced.
 * **AM319 class:** datasheet Class C, Type-C power; the am30xl sheet lists Class A only — the page follows the AM319 datasheet.
 * **EM300-TH life/calibration:** guide “up to 5 years” vs datasheet “Over 10 Years (SF7)”; examples print `ff ab`/`ff ea` against the command table.
-* **EM320-TH capacity:** “5400 mAh” is two 2700 mAh ER14505 cells.
 * **GS301 H2S:** `05 7d` only on firmware 1.1; a `06 7d` ÷1000 layout is also documented.
 * **TS201/TS30x probes:** workbook calls TS201 dual-channel but the datasheet shows one M12 connector; no TS30x accuracy table in the guide — the probe datasheet governs.
 * **SLD/ZLD thresholds:** datasheets 5 mm; guides SLD both pins wet and soaking >2.4 cm, ZLD soaking ≥3 cm and depth ≥1 mm; both share one product page.
 * **ZLD cable extension:** guide says the standard single-connector cable cannot be extended; workbook lists a 3 m extension and a 10 m cable.
 * **DI interval/history/chapter:** 1,080 min vs shared guide 10 min; `ff a1` timeout is seconds; `21 ce` table 18 bytes vs example 24; installation chapter copies SLD/ZLD/MLD/MCS probe text.
-* **MCS magnet cable:** datasheet “Cable Length 1.5 m”; guide and packing list show a cable-less two-part magnet.
-* **MLD channels:** no `03 67`/`04 68`; history middle bytes are fixed `000000`.
-* **Batch-2 calibration/`ff 06`:** `ff ab` example vs `ff ea` table; MCS/SLD/ZLD/MLD reuse `ff 06` for threshold and alarm enable — byte 1 selects the function.
-* **Batch-2 battery life:** SF7 tables show about 10 years; guides say “more than/about 5 years” — quote the table assumptions.
 * **EM400-UDL accuracy/SKU:** range 25–1000 cm but accuracy footnote covers 25–800 cm; workbook C050 vs datasheet C100/W050/W100.
 * **EM410-RDL approvals:** page shows an ATEX image; datasheet lists CE/FCC (LoRaWAN) and CE (cellular) only. ±2 mm assumes a flat, still surface.
-* **EM500 frequency lists:** the AS923 channel list differs between datasheet and user guide (LGT, CO2, PP, PT100, SMTC, SWL, UDL).
-* **EM500-PT100 ratings:** T200 IP67 but T050/T500/T800 IP30; transceiver −30 to +70 °C while probes reach +500/+800 °C.
-* **EM500-SMTC history:** printed intermediate `0101=>101` against 25.7 °C; guide calls the green wire non-functional — cut and insulate it.
-* **EM500-SWL naming/SKU:** guide calls the probe “Pipe Sensor”; workbook `SWL15` does not map to the 3/5/10 m range codes.
-* **EM500-UDL example:** `83e9467d206c02` decodes to 32,070 mm and 27,680 mm, beyond 10 m; D2D bytes print `0110` where the bytes are `10 01`.
 * **CT alarms/low voltage:** tables print `84 98` and `13 73`; examples print `84 99` (÷100) and `13 75 01`. CT `ff 06` embeds alarm times in bytes 6–9 on CT10x but not CT3xx.
-* **CT interval/low power:** `ff8e001400` vs narrative “1400=>0014=20 minutes”; revision histories remove low-power mode while LED tables still describe a low-voltage state.
 * **CT3xx phase A/examples:** any CT fits any connector, yet phase A must be on the phase-A wire or the device powers off; the periodic frame starts `03 97 10 27 00 00` while one line decodes `73 02 00 00` as 6.27 Ah.
 * **WS serial/button codes:** WS101 serial `ff 08` (6 bytes), button `ff 2e`; CT10x/CT3xx/WS156 use `ff 16`; WS156 `ff 34` uses `00`–`02`; WS101 lists LoRaWAN 1.1 and disabling double press hides D2D mapping.
-* **WS156 `ff 36`/picture:** table says 3 bytes, example carries 5; guide imports 128 × 270 px against a 128 × 296 px panel.
 * **WS136 discontinued:** guide V1.4 (29 June 2026) says so and the product page is 404; workbook still lists `MIL-WS136`.
 * **Batch-4 history/approvals:** no storage, retransmission or history query documented; CE, FCC, UL508 (WS models also LoRaWAN Certified/RoHS), no ATEX/IECEx statement.
 * **UC100 history/retrievability:** history table says `21 ce`, reply/example `20 ce`; retrievability `ff 6a` vs `f9 0e`; ToolBox minutes vs `ff 03` seconds; 32 channels added in revision 1.2; no approvals listed.
@@ -458,6 +459,12 @@ Workbook prices are EUR incl. VAT unless marked: a purchasing snapshot, not a qu
 * **UC50x rating/scaling:** datasheet IP68 vs guide IP67; analogue scaling ÷100 vs ÷1000; worked RS485 example off by one register; `ff 0e` control-byte layout differs by revision; numbering overlaps UC300 DI channels.
 * **UC51x history/rules/device type:** V4.2 removes storage, retransmission and retrievability while V4.3 prints history; `ff 0f 02` annotation conflicts; rule IDs `01~10` vs `1~16`; calibration enable `00`/`02` vs example `01`; `ff 55` D2D byte differs; V3 datasheet (IP67, USB-C, dry contact, 3-year battery) vs IP68, NFC, logic GPIO and 8.4 years today.
 * **UC512 scope/`-ALT`:** shared protocol documents Class C, C-to-B and D2D that the UC512 does not support (Class A/B only); `MIL-UC512-DI-ALT` has no current Milesight document.
+* **UG65 LBT:** the reviewed guide exposes an Advanced page but no listen-to-before-talk toggle, while the UG67, UG56 and SG50 guides document one and exclude AU915 and US915.
+* **UG65/UG67 wired access:** the `192.168.23.150` procedure is valid only for firmware 60.0.0.46 or earlier; current guides use `https://192.168.1.1`.
+* **UG65/UG67/UG56 embedded-NS ceiling:** no numeric device or application limit is printed; the only hard numbers are the 2,000-node radio class and the 100-agent fleet.
+* **UG63 quick guide:** no quick-guide PDF was found, and the embedded NS (V1.0.3) is limited to 20 devices and 3 applications.
+* **UG56 half-duplex and DIN:** the radio is half-duplex only; the DIN clip is documented for new hardware only, and the reset, SIM and micro SD slots sit behind the front cover with power off.
+* **SG50 solar figure:** “4 days without sunlight” is a laboratory guideline (100 nodes, 10-minute interval); the battery alone does not power the gateway and no USB charging input is documented.
 
 **Manufacturer resources**
 
@@ -470,6 +477,6 @@ Workbook prices are EUR incl. VAT unless marked: a purchasing snapshot, not a qu
 
 **Batch status**
 
-Milesight batches 1–5 cover thirty-six product-family pages plus this hub, for **37 pages** in the OpenELAB Milesight section. All pages were source-reviewed on 27 December 2026 against the official user guides and datasheets; **no hardware was tested**. Batches 1–5 map to the workbook rows as 12, 6, 9, 4 and 5 family pages, 57 of the 132 workbook rows; 75 rows remain — gateways, routers, cameras and other controllers — and will be added in later batches.
+Milesight batches 1–6 cover forty-one product-family pages plus this hub, for **42 pages** in the OpenELAB Milesight section. All pages were source-reviewed on **28 December 2026** against the official user guides and datasheets; **no hardware was tested**. Batches 1–6 map to the workbook rows as 12, 6, 9, 4, 5 and 5 family pages, **63 of the 132 workbook rows**; **69 rows remain** — routers, cameras and other controllers — for later batches.
 
 [Explore AIoT documentation](../aiot-wiki-home-page.md) · [OpenELAB Wiki home](../../)
